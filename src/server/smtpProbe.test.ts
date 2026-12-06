@@ -88,4 +88,45 @@ describe("smtpProbe", () => {
     await expect(smtpProbe("127.0.0.1", ["a@x.in>\r\nDATA"], opts(f.port))).rejects.toThrow(/invalid address/i);
     expect(f.commands.some((c) => /^DATA/i.test(c))).toBe(false);
   });
+
+  it("treats policy blocks (5.7.x, Spamhaus, banned IP) as unknown, not as a missing mailbox", async () => {
+    const replies: Record<string, string> = {
+      "a@x.in": "550 5.7.1 Service unavailable; client host blocked using Spamhaus",
+      "b@x.in": "550 5.7.606 Access denied, banned sending IP",
+      "c@x.in": "554 5.7.1 Recipient address rejected: Access denied",
+      "d@x.in": "554 relay not permitted",
+    };
+    const f = await fakeSmtp({ rcpt: (l) => replies[Object.keys(replies).find((k) => l.includes(k))!]! });
+    server = f.server;
+    const r = await smtpProbe("127.0.0.1", Object.keys(replies), opts(f.port));
+    expect(r).toEqual({ "a@x.in": "unknown", "b@x.in": "unknown", "c@x.in": "unknown", "d@x.in": "unknown" });
+  });
+
+  it("maps 5.1.x and mailbox-unknown wording to reject", async () => {
+    const replies: Record<string, string> = {
+      "a@x.in": "550 5.1.1 The email account does not exist",
+      "b@x.in": "550 5.1.10 RESOLVER.ADR.RecipNotFound",
+      "c@x.in": "550 User unknown in virtual mailbox table",
+      "d@x.in": "553 No such user here",
+      "e@x.in": "550 Mailbox unavailable",
+      // Microsoft 365 directory-based edge blocking for a mailbox that does not exist.
+      "f@x.in": "550 5.4.1 Recipient address rejected: Access denied. AS(201806281)",
+    };
+    const f = await fakeSmtp({ rcpt: (l) => replies[Object.keys(replies).find((k) => l.includes(k))!]! });
+    server = f.server;
+    const r = await smtpProbe("127.0.0.1", Object.keys(replies), opts(f.port));
+    expect(Object.values(r)).toEqual(["reject", "reject", "reject", "reject", "reject", "reject"]);
+  });
+
+  it("parses multi-line RCPT replies using the whole reply text", async () => {
+    const f = await fakeSmtp({
+      rcpt: (l) =>
+        l.includes("gone@")
+          ? "550-5.1.1 The email account that you tried to reach does not exist.\r\n550 5.1.1 Please try double-checking the recipient"
+          : "550-5.7.1 Service unavailable;\r\n550 client host blocked using Spamhaus",
+    });
+    server = f.server;
+    const r = await smtpProbe("127.0.0.1", ["gone@x.in", "blocked@x.in"], opts(f.port));
+    expect(r).toEqual({ "gone@x.in": "reject", "blocked@x.in": "unknown" });
+  });
 });

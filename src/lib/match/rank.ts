@@ -82,24 +82,54 @@ function companyOverlaps(p: Profile, f: Founder): Overlap[] {
   });
 }
 
-function sectorOverlap(p: Profile, s: Startup): Overlap | null {
-  const terms = [...p.sectors, ...confirmed(p, "interest")].map((t) => t.trim()).filter(Boolean);
+// The user's sectors and confirmed interests, once each (case-insensitive).
+function sectorTerms(p: Profile): string[] {
+  const seen = new Set<string>();
+  return [...p.sectors, ...confirmed(p, "interest")]
+    .map((t) => t.trim())
+    .filter((t) => t && !seen.has(t.toLowerCase()) && seen.add(t.toLowerCase()));
+}
+
+// Acronyms and brand casing ("AI", "SaaS", "EdTech") stay; plain words read lower-case mid-sentence.
+const readable = (t: string) =>
+  t.replace(/\S+/g, (w) => ((w.match(/\p{Lu}/gu)?.length ?? 0) >= 2 ? w : w.toLowerCase()));
+export const listPhrase = (xs: string[]) => (xs.length < 2 ? xs.join("") : `${xs.slice(0, -1).join(", ")} and ${xs.at(-1)}`);
+
+function sectorHits(p: Profile, s: Startup): string[] {
   const hay = [s.industry, s.subindustry, ...s.tags, s.oneLiner, s.description].join(" ").toLowerCase();
-  const hit = terms.filter((t) => new RegExp(`(?<![a-z])${t.toLowerCase().replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}`).test(hay));
-  if (!hit.length) return null;
+  const esc = (t: string) => t.toLowerCase().replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  return sectorTerms(p).filter((t) => new RegExp(`(?<![a-z0-9])${esc(t)}s?(?![a-z0-9])`).test(hay));
+}
+
+function sectorOverlap(s: Startup, hits: string[]): Overlap | null {
+  if (!hits.length) return null;
+  const phrase = listPhrase(hits.map(readable));
   return {
     kind: "sector",
-    you: hit.join(", "),
+    you: phrase,
     them: s.industry || s.oneLiner,
-    text: `${s.name} works in ${hit.map((h) => h.toLowerCase()).join(", ")}, which you listed`,
+    text: `${s.name} works in ${phrase}, which you listed`,
     source: s.sources[0] ?? s.website,
   };
 }
 
-function keywordScore(p: Profile, _s: Startup, sector: Overlap | null): number {
-  const n = [...p.sectors, ...confirmed(p, "interest")].length;
-  if (!sector || !n) return 0;
-  return clamp01(sector.you.split(", ").length / Math.min(3, n));
+const keywordScore = (p: Profile, hits: string[]) => {
+  const n = sectorTerms(p).length;
+  return n ? clamp01(hits.length / Math.min(3, n)) : 0;
+};
+
+// Raw MiniLM cosines bunch up (about 0.1 to 0.5), so rescale them across this set of startups:
+// the closest startup gets 1 and the furthest 0. Rescaling is relative, so a startup below an
+// absolute floor gets nothing: otherwise a vague profile would still crown some startup "close".
+const SEMANTIC_FLOOR = 0.25;
+
+function normalise(semantic: Map<string, number> | undefined): Map<string, number> | undefined {
+  if (!semantic?.size) return undefined;
+  const vals = [...semantic.values()].map(clamp01);
+  const lo = Math.min(...vals);
+  const hi = Math.max(...vals);
+  const scale = (v: number) => (v < SEMANTIC_FLOOR ? 0 : hi > lo ? (v - lo) / (hi - lo) : v);
+  return new Map([...semantic].map(([id, v]) => [id, scale(clamp01(v))]));
 }
 
 function roleFit(p: Profile, f: Founder): number {
@@ -111,10 +141,13 @@ function roleFit(p: Profile, f: Founder): number {
 
 export function rankFounders(p: Profile, db: Startup[], opts: RankOptions = {}): Match[] {
   const matches: Match[] = [];
+  const semantic = normalise(opts.semantic);
   for (const s of db) {
-    const sector = sectorOverlap(p, s);
-    const sem = opts.semantic?.get(s.id);
-    const S = sem === undefined ? keywordScore(p, s, sector) : clamp01(sem);
+    const hits = sectorHits(p, s);
+    const sector = sectorOverlap(s, hits);
+    const sem = semantic?.get(s.id);
+    // Embeddings can add relevance the keywords missed, but never erase an explicit sector match.
+    const S = Math.max(keywordScore(p, hits), sem ?? 0);
     const sameCity = Boolean(p.city) && city(p.city) === city(s.city);
     const L = sameCity ? 1 : 0;
     const H = s.hiring === true ? 1 : s.hiring === null ? 0.5 : 0;
@@ -137,7 +170,7 @@ export function rankFounders(p: Profile, db: Startup[], opts: RankOptions = {}):
         overlaps.push({ kind: "location", you: p.city!, them: s.city, text: `Based in ${s.city}, like you`, source: s.sources[0] ?? s.website });
       }
       const reasons = overlaps.map((o) => o.text);
-      if (sem !== undefined && sem >= 0.5 && !sector) reasons.push(`${s.name}'s product is close to what you said you want to work on`);
+      if (sem !== undefined && sem >= 0.7 && !sector) reasons.push(`${s.name}'s product is close to what you said you want to work on`);
       if (s.hiring) reasons.push(`${s.name} is hiring now`);
 
       matches.push({
@@ -151,4 +184,10 @@ export function rankFounders(p: Profile, db: Startup[], opts: RankOptions = {}):
     }
   }
   return matches.sort((a, b) => b.score - a.score || a.founder.name.localeCompare(b.founder.name));
+}
+
+// One founder per startup (the best-ranked), so a list does not invite emailing every co-founder.
+export function bestPerStartup(ranked: Match[]): Match[] {
+  const seen = new Set<string>();
+  return ranked.filter((m) => !seen.has(m.startup.id) && seen.add(m.startup.id));
 }

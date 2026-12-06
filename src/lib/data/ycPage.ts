@@ -15,10 +15,14 @@ export interface YcPage {
   founders: YcFounder[];
 }
 
-function decodeEntities(s: string): string {
+// YC double-encodes: the attribute is entity-encoded JSON whose strings carry entities too.
+const codePoint = (ref: string, n: number) => (n > 0 && n <= 0x10ffff ? String.fromCodePoint(n) : ref);
+
+export function decodeEntities(s: string): string {
   return s
+    .replace(/&#x([0-9a-f]{1,6});/gi, (ref, h: string) => codePoint(ref, parseInt(h, 16)))
+    .replace(/&#(\d{1,7});/g, (ref, d: string) => codePoint(ref, Number(d)))
     .replace(/&quot;/g, '"')
-    .replace(/&#39;/g, "'")
     .replace(/&lt;/g, "<")
     .replace(/&gt;/g, ">")
     .replace(/&amp;/g, "&");
@@ -45,7 +49,7 @@ export function parseYcCompanyPage(html: string): YcPage {
   const founders = (company.founders ?? [])
     .filter((f) => f.full_name && f.full_name.trim())
     .map((f) => {
-      const out: YcFounder = { name: f.full_name!.trim(), title: f.title?.trim() ?? "", bio: f.founder_bio?.trim() ?? "" };
+      const out: YcFounder = { name: f.full_name!.trim(), title: f.title?.trim() ?? "", bio: decodeEntities(f.founder_bio?.trim() ?? "") };
       if (f.linkedin_url) out.linkedin = f.linkedin_url;
       if (f.twitter_url) out.twitter = f.twitter_url;
       return out;

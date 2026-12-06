@@ -6,20 +6,36 @@ import { generateDraft } from "../lib/email/generate";
 import { MAX_WORDS, validateDraft } from "../lib/email/validate";
 import { rankFounders } from "../lib/match/rank";
 import type { ModelStatus } from "../lib/ai/webllm";
-import type { Profile } from "../lib/types";
+import type { FounderEmail, Profile } from "../lib/types";
 
-const DEFAULT_PROFILE: Profile = {
-  name: "Candidate",
-  facts: [],
-  targetRoles: ["engineering"],
-  sectors: [],
-};
+const NO_PROFILE: Profile = { name: "", facts: [], targetRoles: [], sectors: [] };
+
+// The address to write to, or null when the mail server rejected every pattern we tried.
+const addressOf = (e: FounderEmail) => (e.status === "invalid" ? null : (e.best ?? e.candidates[0] ?? null));
+
+function addressNote(e: FounderEmail): string {
+  switch (e.status) {
+    case "verified":
+      return `Mail server confirmed this mailbox${e.provider ? ` (${e.provider})` : ""}.`;
+    case "risky":
+      return "Best guess: this domain accepts any address, so the mailbox could not be confirmed.";
+    case "invalid":
+      return "No working address found: the mail server rejected every common pattern.";
+    case "unknown":
+      return "Best guess: the mail server would not confirm or deny this mailbox.";
+    default:
+      return "Best guess from the most common founder pattern; not checked yet.";
+  }
+}
+
+const gmailHref = (to: string, subject: string, body: string) =>
+  `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(to)}&su=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 
 export function DraftReviewView() {
   const { founderId } = useParams<{ founderId: string }>();
-  const { profile, startups, semanticScores, getDraft, saveDraft, recordEvent, sendApi, loadLlm } = useApp();
+  const { profile, startups, contacts, semanticScores, getDraft, saveDraft, recordEvent, sendApi, loadLlm } = useApp();
 
-  const activeProfile = profile ?? DEFAULT_PROFILE;
+  const activeProfile = profile ?? NO_PROFILE;
 
   const match = useMemo(() => {
     const ranked = rankFounders(activeProfile, startups, { semantic: semanticScores ?? undefined });
@@ -61,6 +77,18 @@ export function DraftReviewView() {
     };
   }, [match, baseDraft, getDraft]);
 
+  if (!profile) {
+    return (
+      <div className="stock empty-state">
+        <h1>Add your background first</h1>
+        <p className="page-sub">Drafts only use facts you have confirmed, so Overlap needs your CV before it can write one.</p>
+        <Link to="/background" className="btn btn--ink">
+          Add your background
+        </Link>
+      </div>
+    );
+  }
+
   if (!match) {
     return (
       <div className="stock empty-state">
@@ -74,7 +102,9 @@ export function DraftReviewView() {
   }
 
   const { founder, startup } = match;
-  const intendedEmail = founder.email.best ?? founder.email.candidates[0] ?? `founder@${startup.domain}`;
+  const address = addressOf(founder.email);
+  const contact = contacts.find((c) => c.founderId === founder.id);
+  const alreadySent = Boolean(contact && contact.status !== "drafted");
   const allowed = allowedFor(activeProfile, match);
   const issues = validateDraft(body, allowed);
   const receipts = receiptsFor(body, activeProfile, match);
@@ -106,27 +136,23 @@ export function DraftReviewView() {
           : out.note ?? "Used fact-only fallback draft.",
       );
     } catch (e) {
-      setSubject(baseDraft.subject);
-      setBody(baseDraft.body);
-      setGenNote(`Local WebGPU model unavailable (${(e as Error).message}); kept the verified fact-only draft.`);
+      setGenNote(`The local model could not load (${(e as Error).message}), so your draft is unchanged.`);
     }
   }
 
+  // A test copy goes to the inbox configured on the server (safe mode); the founder is never emailed
+  // and the tracker is not touched.
   async function handleSendTest() {
     setSending(true);
     setSendFeedback(null);
     try {
       await saveDraft(founder.id, { subject, body });
-      const res = await sendApi({ to: intendedEmail, subject, body });
-      if (res.ok) {
-        await recordEvent(founder.id, { type: "sent", at: new Date().toISOString() });
-        setSendFeedback({
-          ok: true,
-          text: `Delivered in safe mode to ${res.deliveredTo} (intended for ${res.intendedFor}, never sent to real founder). Logged to Outreach tracker.`,
-        });
-      } else {
-        setSendFeedback({ ok: false, text: res.error });
-      }
+      const res = await sendApi({ to: address ?? `unknown@${startup.domain}`, subject, body });
+      setSendFeedback(
+        res.ok
+          ? { ok: true, text: `Test copy delivered to ${res.deliveredTo} in safe mode. ${founder.name} was not emailed.` }
+          : { ok: false, text: res.error },
+      );
     } catch (e) {
       setSendFeedback({ ok: false, text: (e as Error).message });
     } finally {
@@ -134,21 +160,19 @@ export function DraftReviewView() {
     }
   }
 
-  async function handleLogTestSentLocally() {
+  async function handleMarkSent() {
     await saveDraft(founder.id, { subject, body });
     const res = await recordEvent(founder.id, { type: "sent", at: new Date().toISOString() });
-    if (res.ok) {
-      setSendFeedback({
-        ok: true,
-        text: "Logged as sent in your local Outreach tracker.",
-      });
-    } else {
-      setSendFeedback({ ok: false, text: res.error });
-    }
+    setSendFeedback(
+      res.ok ? { ok: true, text: "Marked as sent. Follow-ups are scheduled in the tracker." } : { ok: false, text: res.error },
+    );
   }
 
+  // Per the assignment rules, real founders are never emailed: the test goes to the user's own inbox,
+  // tagged with who it is meant for.
   const selfInbox = activeProfile.email ?? "";
-  const mailtoHref = `mailto:${encodeURIComponent(selfInbox)}?subject=${encodeURIComponent(`[test for ${intendedEmail}] ${subject}`)}&body=${encodeURIComponent(body)}`;
+  const testSubject = `[test for ${address ?? founder.name}] ${subject}`;
+  const mailtoHref = `mailto:${encodeURIComponent(selfInbox)}?subject=${encodeURIComponent(testSubject)}&body=${encodeURIComponent(body)}`;
 
   return (
     <section aria-labelledby="draft-heading">
@@ -156,7 +180,7 @@ export function DraftReviewView() {
         <div className="page-head__copy">
           <h1 id="draft-heading">Draft and review</h1>
           <p className="page-sub">
-            Every sentence on the left is audited on the right against your confirmed CV facts and {founder.name}’s public sources.
+            Each sentence is checked on the right: names, schools, companies and numbers must come from your confirmed facts or {founder.name}’s public sources.
           </p>
         </div>
         <div className="row-actions">
@@ -184,14 +208,18 @@ export function DraftReviewView() {
         <div className="stock">
           <div className="letter-head">
             <dl className="letter-meta">
-              <dt>Intended founder</dt>
+              <dt>To</dt>
               <dd>
-                {founder.name} (<span className="fig">{intendedEmail}</span>)
+                {founder.name}
+                {address && (
+                  <>
+                    {" "}
+                    (<span className="fig">{address}</span>)
+                  </>
+                )}
               </dd>
-              <dt>Safe-mode routing</dt>
-              <dd>
-                Server rewrites recipient to your own inbox ({activeProfile.email || "OWNER_EMAIL"}); real founders are never emailed.
-              </dd>
+              <dt>Address</dt>
+              <dd>{addressNote(founder.email)}</dd>
             </dl>
           </div>
 
@@ -234,23 +262,35 @@ export function DraftReviewView() {
               />
             </div>
 
+            {issues.length > 0 && (
+              <p className="field__help field__help--error">Resolve the flagged claims on the right before you send this.</p>
+            )}
+            <div className="row-actions">
+              <a href={gmailHref(selfInbox, testSubject, body)} target="_blank" rel="noreferrer" className="btn btn--ink">
+                Send test in Gmail
+              </a>
+              <a href={mailtoHref} className="btn btn--card">
+                Test in mail app
+              </a>
+              <button type="button" className="btn btn--card" disabled={alreadySent} onClick={() => void handleMarkSent()}>
+                {alreadySent ? "Marked as sent" : "Mark as sent"}
+              </button>
+            </div>
+            <p className="field__help">
+              {selfInbox
+                ? `The test is addressed to you (${selfInbox}), never to ${founder.name}. Mark it as sent so the tracker schedules follow-ups.`
+                : `Add your email on the background tab to prefill the test. ${founder.name} is never emailed.`}
+            </p>
             <div className="row-actions">
               <button
                 type="button"
-                className="btn btn--ink"
+                className="btn btn--quiet"
                 disabled={sending}
                 aria-busy={sending}
                 onClick={() => void handleSendTest()}
               >
-                {sending ? "Sending test email…" : "Send test email to my inbox"}
+                {sending ? "Sending test copy…" : "Send test copy (safe mode)"}
               </button>
-              <a
-                href={mailtoHref}
-                className="btn btn--card"
-                onClick={() => void handleLogTestSentLocally()}
-              >
-                Open in mail app
-              </a>
             </div>
 
             <p
@@ -266,7 +306,7 @@ export function DraftReviewView() {
           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: "var(--space-sm)" }}>
             <h2>Source receipt ledger</h2>
             {issues.length === 0 ? (
-              <span className="stamp-settled">Every claim verified</span>
+              <span className="stamp-settled">No unsupported names or numbers</span>
             ) : (
               <span className="tag tag--warn">{issues.length} issue{issues.length === 1 ? "" : "s"} flagged</span>
             )}

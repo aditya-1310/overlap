@@ -20,6 +20,15 @@ Skills: TypeScript, React, Node.js, Python, PostgreSQL, Docker, AWS, LLMs
 Interests: AI, Developer Tools, Fintech`;
 
 const FACT_KINDS: FactKind[] = ["education", "company", "skill", "interest"];
+// Spelled out so a false "worked at" is easy to spot before confirming it.
+const KIND_LABEL: Record<FactKind, string> = {
+  education: "studied at",
+  company: "worked at",
+  skill: "skill",
+  interest: "interest",
+  location: "location",
+  role: "role",
+};
 
 function ChevronIcon() {
   return (
@@ -88,7 +97,7 @@ export function BackgroundView() {
     setCity("Bengaluru");
     setRolesInput("Founding engineer, Full-stack engineer");
     setSectorsInput("AI, Developer Tools, Fintech");
-    setFileName("aarav-sharma-sample.pdf");
+    setFileName(null);
     setCvText(SAMPLE_CV);
     const extracted = extractFacts(SAMPLE_CV).map((f) => ({ ...f, confirmed: true }));
     setFacts(extracted);
@@ -351,7 +360,7 @@ export function BackgroundView() {
                       Source line: {f.evidence}
                     </div>
                   </div>
-                  <span className="tag">{f.kind}</span>
+                  <span className="tag">{KIND_LABEL[f.kind]}</span>
                 </li>
               ))}
             </ul>
@@ -371,7 +380,7 @@ export function BackgroundView() {
                 >
                   {FACT_KINDS.map((k) => (
                     <option key={k} value={k}>
-                      {k}
+                      {KIND_LABEL[k]}
                     </option>
                   ))}
                 </select>

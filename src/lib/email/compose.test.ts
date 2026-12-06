@@ -76,3 +76,24 @@ describe("receiptsFor", () => {
     expect(line?.unsupported).toContain("Google");
   });
 });
+
+describe("receiptsFor: no false receipts", () => {
+  it("does not cite the CV for short skills hidden inside other words", () => {
+    const p = makeProfile([fact("skill", "Go"), fact("interest", "AI")]);
+    const m = matchFor(p);
+    const [line] = receiptsFor("It would be good to chat again sometime.", p, m);
+    expect(line?.receipts).toEqual([]);
+  });
+});
+
+describe("composeDraft: sector opener reads naturally", () => {
+  it("lists shared sectors once, keeps acronyms, and stays grammatical", () => {
+    const p = makeProfile([fact("interest", "AI"), fact("interest", "Fintech")], { sectors: ["AI", "Fintech"] });
+    const m = matchFor(p, {}, { oneLiner: "AI-native payments for fintech teams", tags: ["AI", "Fintech"] });
+    const opener = composeDraft(p, m).body.split("\n\n")[1]!;
+    expect(opener).toContain("AI and fintech");
+    expect(opener).not.toMatch(/\bai\b/);
+    expect(opener).not.toMatch(/ai, fintech/i);
+    expect(validateDraft(composeDraft(p, m).body, allowedFor(p, m))).toEqual([]);
+  });
+});

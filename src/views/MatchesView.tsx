@@ -1,7 +1,7 @@
 import { useMemo } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { useApp } from "../context/AppContext";
-import { rankFounders } from "../lib/match/rank";
+import { bestPerStartup, rankFounders } from "../lib/match/rank";
 import type { EmailStatus, Profile } from "../lib/types";
 
 const EMPTY_PROFILE: Profile = {
@@ -14,8 +14,9 @@ const EMPTY_PROFILE: Profile = {
 function emailBadge(status: EmailStatus) {
   if (status === "verified") return <span className="stamp-settled">Verified</span>;
   if (status === "risky") return <span className="tag">Catch-all domain</span>;
-  if (status === "invalid") return <span className="tag tag--warn">No mailbox</span>;
-  return <span className="tag">Pattern ready</span>;
+  if (status === "invalid") return <span className="tag tag--warn">No working address</span>;
+  if (status === "unknown") return <span className="tag">Unconfirmed</span>;
+  return <span className="tag">Not checked</span>;
 }
 
 export function MatchesView() {
@@ -26,6 +27,7 @@ export function MatchesView() {
   const industry = params.get("industry") ?? "all";
   const stage = params.get("stage") ?? "all";
   const hiringOnly = params.get("hiring") === "1";
+  const everyFounder = params.get("all") === "1";
 
   const industries = useMemo(
     () => Array.from(new Set(startups.map((s) => s.industry).filter(Boolean))).sort(),
@@ -39,9 +41,16 @@ export function MatchesView() {
 
   const contactByFounder = useMemo(() => new Map(contacts.map((c) => [c.founderId, c])), [contacts]);
 
+  // Startups where the user has already emailed someone, so a co-founder is not cold-emailed twice.
+  const contactedStartups = useMemo(() => {
+    const startupOf = new Map(startups.flatMap((s) => s.founders.map((f) => [f.id, s.id] as const)));
+    return new Set(contacts.filter((c) => c.status !== "drafted").map((c) => startupOf.get(c.founderId)));
+  }, [contacts, startups]);
+
   const filtered = useMemo(() => {
     const needle = q.trim().toLowerCase();
-    return ranked.filter((m) => {
+    // Filter first, then collapse to one founder per startup, so a search for a co-founder finds them.
+    const hits = ranked.filter((m) => {
       if (industry !== "all" && m.startup.industry !== industry) return false;
       if (stage !== "all" && m.startup.stage !== stage) return false;
       if (hiringOnly && m.startup.hiring !== true) return false;
@@ -58,7 +67,8 @@ export function MatchesView() {
         .toLowerCase();
       return hay.includes(needle);
     });
-  }, [ranked, q, industry, stage, hiringOnly]);
+    return everyFounder ? hits : bestPerStartup(hits);
+  }, [ranked, q, industry, stage, hiringOnly, everyFounder]);
 
   function updateParam(key: string, value: string) {
     const next = new URLSearchParams(params);
@@ -78,8 +88,8 @@ export function MatchesView() {
           <h1 id="matches-heading">Founder matches</h1>
           <p className="page-sub">
             {profile
-              ? `Ranked ${ranked.length} founders across ${startups.length} curated Indian startups against ${profile.facts.filter((f) => f.confirmed).length} confirmed facts.`
-              : `Showing ${ranked.length} founders across ${startups.length} Indian startups. Add your CV on the background tab to personalise scores.`}
+              ? `${ranked.length} founders at ${startups.length} Indian startups, ranked against your ${profile.facts.filter((f) => f.confirmed).length} confirmed facts.`
+              : `${ranked.length} founders at ${startups.length} Indian startups. Add your CV to rank them by what you share.`}
           </p>
         </div>
         <div className="row-actions">
@@ -184,10 +194,20 @@ export function MatchesView() {
           </div>
         </div>
 
+        <label className="toggle">
+          <input
+            type="checkbox"
+            className="checkbox"
+            checked={everyFounder}
+            onChange={(e) => updateParam("all", e.target.checked ? "1" : "0")}
+          />
+          Show every co-founder
+        </label>
+
         <button
           type="button"
           className="btn btn--quiet"
-          disabled={!q && industry === "all" && stage === "all" && !hiringOnly}
+          disabled={!q && industry === "all" && stage === "all" && !hiringOnly && !everyFounder}
           onClick={clearFilters}
         >
           Reset
@@ -215,7 +235,9 @@ export function MatchesView() {
                   <th scope="col">Overlap</th>
                   <th scope="col">Why relevant</th>
                   <th scope="col">Email check</th>
-                  <th scope="col">Actions</th>
+                  <th scope="col">
+                    <span className="visually-hidden">Actions</span>
+                  </th>
                 </tr>
               </thead>
               <tbody>
@@ -228,12 +250,18 @@ export function MatchesView() {
                           <Link to={`/founders/${m.founder.id}`}>{m.founder.name}</Link>
                         </div>
                         <div style={{ fontSize: "var(--text-xs)", color: "var(--color-muted)" }}>{m.founder.role}</div>
-                        {tracked && (
+                        {tracked ? (
                           <div style={{ marginTop: "var(--space-2xs)" }}>
                             <span className={tracked.status === "sent" || tracked.status === "replied" ? "stamp-settled" : "tag"}>
                               {tracked.status}
                             </span>
                           </div>
+                        ) : (
+                          contactedStartups.has(m.startup.id) && (
+                            <div style={{ marginTop: "var(--space-2xs)" }}>
+                              <span className="tag tag--warn">Co-founder already contacted</span>
+                            </div>
+                          )
                         )}
                       </td>
                       <td>
@@ -269,14 +297,13 @@ export function MatchesView() {
                       </td>
                       <td>{emailBadge(m.founder.email.status)}</td>
                       <td>
-                        <div className="row-actions">
-                          <Link to={`/founders/${m.founder.id}`} className="btn btn--quiet">
-                            Profile
-                          </Link>
-                          <Link to={`/draft/${m.founder.id}`} className="btn btn--card">
-                            Draft
-                          </Link>
-                        </div>
+                        <Link
+                          to={`/draft/${m.founder.id}`}
+                          className="btn btn--card"
+                          aria-label={`Draft an email to ${m.founder.name}`}
+                        >
+                          Draft
+                        </Link>
                       </td>
                     </tr>
                   );

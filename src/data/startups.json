@@ -392,7 +392,7 @@
         ],
         "companies": [
           {
-            "name": "General Motors. He",
+            "name": "General Motors",
             "source": "https://www.ycombinator.com/companies/coulomb-ai"
           }
         ],
@@ -436,7 +436,7 @@
       "AI"
     ],
     "stage": "early",
-    "city": "MH",
+    "city": "Maharashtra",
     "teamSize": 20,
     "hiring": true,
     "batch": "Winter 2022",
@@ -770,7 +770,7 @@
         "id": "landeed--sanjay-mandava",
         "name": "Sanjay Mandava",
         "role": "Founder",
-        "bio": "2x YC founder. First time with GoLorry and now Landeed. Before startups, I worked as proprietary trader/investment analyst at Knight Vinke (Activist Hedge Fund) and as a real estate developer. Currently, I am CEO and Founder of Landeed with focus on building India&#x27;s (later for the developing world) fastest and most comprehensive property title search engine.",
+        "bio": "2x YC founder. First time with GoLorry and now Landeed. Before startups, I worked as proprietary trader/investment analyst at Knight Vinke (Activist Hedge Fund) and as a real estate developer. Currently, I am CEO and Founder of Landeed with focus on building India's (later for the developing world) fastest and most comprehensive property title search engine.",
         "education": [
           {
             "institution": "International University of Monaco",
@@ -873,7 +873,7 @@
         "id": "optifye-ai--vivaan-baid",
         "name": "Vivaan Baid",
         "role": "Founder/CEO",
-        "bio": "I studied computer science & psychology at Duke. My family has been running a manufacturing company since before I was born. I&#x27;ve been around assembly lines for as long as I can remember.\n\nAt Optifye, I am using my expertise in computer vision to enable supervisors to solve shop-floor inefficiencies in real-time.",
+        "bio": "I studied computer science & psychology at Duke. My family has been running a manufacturing company since before I was born. I've been around assembly lines for as long as I can remember.\n\nAt Optifye, I am using my expertise in computer vision to enable supervisors to solve shop-floor inefficiencies in real-time.",
         "education": [
           {
             "institution": "Duke University",
@@ -881,12 +881,7 @@
             "source": "https://www.ycombinator.com/companies/optifye-ai"
           }
         ],
-        "companies": [
-          {
-            "name": "Duke. My",
-            "source": "https://www.ycombinator.com/companies/optifye-ai"
-          }
-        ],
+        "companies": [],
         "links": {
           "linkedin": "https://www.linkedin.com/in/vivaan-baid-119415177/"
         },
@@ -1302,10 +1297,6 @@
         ],
         "companies": [
           {
-            "name": "SureBright. Led Engineering",
-            "source": "https://www.ycombinator.com/companies/surebright"
-          },
-          {
             "name": "PolicyBazaar",
             "source": "https://www.ycombinator.com/companies/surebright"
           },
@@ -1428,7 +1419,7 @@
         "id": "weekday--chetan-dalal",
         "name": "Chetan Dalal",
         "role": "Founder",
-        "bio": "Founder of Weekday. We are building world&#x27;s most advanced candidate search. \nPreviously founded Memer (exited to ShareChat). \nPrevious work experiences at Google, Goldman Sachs and Nexus Venture Partners.",
+        "bio": "Founder of Weekday. We are building world's most advanced candidate search. \nPreviously founded Memer (exited to ShareChat). \nPrevious work experiences at Google, Goldman Sachs and Nexus Venture Partners.",
         "education": [
           {
             "institution": "IIT Kanpur",
@@ -1763,10 +1754,6 @@
         "education": [],
         "companies": [
           {
-            "name": "GroMo. Prior",
-            "source": "https://www.ycombinator.com/companies/gromo"
-          },
-          {
             "name": "Oracle",
             "source": "https://www.ycombinator.com/companies/gromo"
           }
@@ -1833,7 +1820,7 @@
         "id": "infinity--sourav-choraria",
         "name": "Sourav Choraria",
         "role": "Founder/CEO",
-        "bio": "Sourav is the founder & CEO of Infinity, a business banking platform for cross-border SMBs. Prior to Infinity, Sourav co-founded ClinMD(2016), healthcare data analytics company. Sourav was former head of growth at Paytm Money, India&#x27;s largest wealth management platform and scaled it to 20 million MAU. He also launched India&#x27;s first FD-backed secured credit card and scaled it to 100,000 users in 1 year.",
+        "bio": "Sourav is the founder & CEO of Infinity, a business banking platform for cross-border SMBs. Prior to Infinity, Sourav co-founded ClinMD(2016), healthcare data analytics company. Sourav was former head of growth at Paytm Money, India's largest wealth management platform and scaled it to 20 million MAU. He also launched India's first FD-backed secured credit card and scaled it to 100,000 users in 1 year.",
         "education": [],
         "companies": [
           {
@@ -1938,7 +1925,7 @@
       "Fintech"
     ],
     "stage": "early",
-    "city": "MH",
+    "city": "Maharashtra",
     "teamSize": 45,
     "hiring": true,
     "batch": "Winter 2021",
@@ -2109,7 +2096,7 @@
       "AI"
     ],
     "stage": "early",
-    "city": "MH",
+    "city": "Maharashtra",
     "teamSize": 20,
     "hiring": true,
     "batch": "Summer 2021",
@@ -2511,7 +2498,7 @@
         "id": "fampay--kush-taneja",
         "name": "Kush Taneja",
         "role": "Founder",
-        "bio": "Hi - it&#x27;s Kush.\nFounded FamPay at 21. Fam is the world&#x27;s largest banking product designed exclusively for teenagers with 15M+ monthly active customers, and processing 1B+ txns/ month. We raised  $42M+ from Sequioa, GC, DST, GreenOaks, Elevation etc\nLast year on becoming profitable, I stepped down from day to day operations.\nOnto my next adventure.",
+        "bio": "Hi - it's Kush.\nFounded FamPay at 21. Fam is the world's largest banking product designed exclusively for teenagers with 15M+ monthly active customers, and processing 1B+ txns/ month. We raised  $42M+ from Sequioa, GC, DST, GreenOaks, Elevation etc\nLast year on becoming profitable, I stepped down from day to day operations.\nOnto my next adventure.",
         "education": [],
         "companies": [],
         "links": {
@@ -2666,7 +2653,7 @@
         "id": "ramain--shourya-vir-jain",
         "name": "Shourya Vir Jain",
         "role": "Founder/CEO",
-        "bio": "Building the world&#x27;s fastest computer-use agents for enterprise work 🍜\n- EE @ IIT Delhi\n- FIDE Chess Rating 2118, top 20 in the world under 14\n- ex-McKinsey & Company",
+        "bio": "Building the world's fastest computer-use agents for enterprise work 🍜\n- EE @ IIT Delhi\n- FIDE Chess Rating 2118, top 20 in the world under 14\n- ex-McKinsey & Company",
         "education": [
           {
             "institution": "IIT Delhi",
@@ -2707,7 +2694,7 @@
         "id": "ramain--vansh-ramani",
         "name": "Vansh Ramani",
         "role": "Founder/CTO",
-        "bio": "Building the world&#x27;s fastest computer-use agents for enterprise work 🍜\n- CS @ IIT Delhi\n- AI researcher at CMU working on scalable ML and representation learning\n- Published research papers at ICLR, ICML and ACS including &#x27;Panaroma&#x27; - world&#x27;s fastest vector search algorithm - later merged into Meta FAISS",
+        "bio": "Building the world's fastest computer-use agents for enterprise work 🍜\n- CS @ IIT Delhi\n- AI researcher at CMU working on scalable ML and representation learning\n- Published research papers at ICLR, ICML and ACS including 'Panaroma' - world's fastest vector search algorithm - later merged into Meta FAISS",
         "education": [
           {
             "institution": "IIT Delhi",
@@ -2719,14 +2706,6 @@
           }
         ],
         "companies": [
-          {
-            "name": "CMU",
-            "source": "https://www.ycombinator.com/companies/ramain"
-          },
-          {
-            "name": "ICLR",
-            "source": "https://www.ycombinator.com/companies/ramain"
-          },
           {
             "name": "Meta",
             "source": "https://www.ycombinator.com/companies/ramain"
@@ -2860,12 +2839,7 @@
         "role": "Founder",
         "bio": "CEO at ShortLoop. AI for Dealerships and Automotive",
         "education": [],
-        "companies": [
-          {
-            "name": "ShortLoop. AI",
-            "source": "https://www.ycombinator.com/companies/shortloop"
-          }
-        ],
+        "companies": [],
         "links": {
           "linkedin": "https://www.linkedin.com/in/vishnuvinjam/",
           "twitter": "https://twitter.com/vishnuvinjam"
@@ -2985,7 +2959,7 @@
         "id": "swadesh--prateek-swain",
         "name": "Prateek Swain",
         "role": "Founder",
-        "bio": "Building the US Bank for the Indian diaspora at Swadesh. Previously worked at Microsoft, Reactive Robotics, and Westbridge Capital. Started HackIndia (India&#x27;s largest hackathon) and MakeVenturesPrinceton (Princeton&#x27;s first student run incubator). Princeton University Computer Science &#x27;19.",
+        "bio": "Building the US Bank for the Indian diaspora at Swadesh. Previously worked at Microsoft, Reactive Robotics, and Westbridge Capital. Started HackIndia (India's largest hackathon) and MakeVenturesPrinceton (Princeton's first student run incubator). Princeton University Computer Science '19.",
         "education": [
           {
             "institution": "Princeton University",
@@ -2993,10 +2967,6 @@
           }
         ],
         "companies": [
-          {
-            "name": "Swadesh. Previously",
-            "source": "https://www.ycombinator.com/companies/swadesh"
-          },
           {
             "name": "Microsoft",
             "source": "https://www.ycombinator.com/companies/swadesh"
@@ -3248,7 +3218,7 @@
       "India"
     ],
     "stage": "early",
-    "city": "MH",
+    "city": "Maharashtra",
     "teamSize": 23,
     "hiring": true,
     "batch": "Winter 2022",
@@ -3411,7 +3381,7 @@
             "source": "https://www.ycombinator.com/companies/adalat-ai"
           },
           {
-            "name": "Equal. Published NLP",
+            "name": "Equal",
             "source": "https://www.ycombinator.com/companies/adalat-ai"
           },
           {
@@ -3571,7 +3541,7 @@
         "id": "cityfurnish--neerav-jain",
         "name": "Neerav Jain",
         "role": "Founder",
-        "bio": "Neerav Jain is the founder & CEO of CityFurnish.\nCityfurnish is India&#x27;s leading furniture & appliances rental subscription brand.",
+        "bio": "Neerav Jain is the founder & CEO of CityFurnish.\nCityfurnish is India's leading furniture & appliances rental subscription brand.",
         "education": [],
         "companies": [],
         "links": {
@@ -3838,103 +3808,6 @@
             "awasthi@kalamlabs.in"
           ],
           "best": "harshit@kalamlabs.in",
-          "status": "unchecked",
-          "confidence": 0.25
-        }
-      }
-    ]
-  },
-  {
-    "id": "aravolta",
-    "name": "Aravolta",
-    "website": "https://www.aravolta.com/",
-    "domain": "aravolta.com",
-    "oneLiner": "Software to monitor, control, and optimize data centers.",
-    "description": "Aravolta provides a single pane of glass software for data centers to increase uptime, reduce costs, and improve performance.\r\n\r\nA single utility node onboards every asset within an hour and detects hardware failures, hotspots, and other issues.\r\n\r\nIt also generates reports on important metrics like Power Usage Effectiveness (PUE), energy metering, resource utilization, and much more. ",
-    "industry": "B2B",
-    "subindustry": "B2B -> Infrastructure",
-    "tags": [
-      "Enterprise Software",
-      "Cloud Computing",
-      "Monitoring"
-    ],
-    "stage": "early",
-    "city": "Indianapolis",
-    "teamSize": 4,
-    "hiring": true,
-    "batch": "Spring 2025",
-    "rubric": {
-      "stage": 25,
-      "hiring": 25,
-      "size": 8,
-      "sector": 20,
-      "recency": 10,
-      "total": 88
-    },
-    "sources": [
-      "https://www.ycombinator.com/companies/aravolta",
-      "https://www.aravolta.com/"
-    ],
-    "founders": [
-      {
-        "id": "aravolta--margarita-groisman",
-        "name": "Margarita Groisman",
-        "role": "Founder/CEO",
-        "bio": "Worked on data center deployments at Microsoft, now my company Aravolta builds software for data centers.",
-        "education": [],
-        "companies": [
-          {
-            "name": "Microsoft",
-            "source": "https://www.ycombinator.com/companies/aravolta"
-          }
-        ],
-        "links": {
-          "linkedin": "https://www.linkedin.com/in/margarita-groisman/",
-          "twitter": "https://x.com/Marg_Groisman"
-        },
-        "sources": [
-          "https://www.ycombinator.com/companies/aravolta"
-        ],
-        "email": {
-          "candidates": [
-            "margarita@aravolta.com",
-            "margarita.groisman@aravolta.com",
-            "margaritagroisman@aravolta.com",
-            "mgroisman@aravolta.com",
-            "margaritag@aravolta.com",
-            "m.groisman@aravolta.com",
-            "groisman@aravolta.com"
-          ],
-          "best": "margarita@aravolta.com",
-          "status": "unchecked",
-          "confidence": 0.25
-        }
-      },
-      {
-        "id": "aravolta--jack-sutton",
-        "name": "Jack Sutton",
-        "role": "Founder/CTO",
-        "bio": "Lifelong software engineer",
-        "education": [],
-        "companies": [],
-        "links": {
-          "linkedin": "https://www.linkedin.com/in/sutton-jack",
-          "twitter": "https://x.com/JackSutton_SF"
-        },
-        "sources": [
-          "https://www.ycombinator.com/companies/aravolta"
-        ],
-        "email": {
-          "candidates": [
-            "jack@aravolta.com",
-            "jack.sutton@aravolta.com",
-            "jacksutton@aravolta.com",
-            "jsutton@aravolta.com",
-            "jacks@aravolta.com",
-            "j.sutton@aravolta.com",
-            "sutton@aravolta.com"
-          ],
-          "best": "jack@aravolta.com",
           "status": "unchecked",
           "confidence": 0.25
         }
@@ -4517,10 +4390,6 @@
         ],
         "companies": [
           {
-            "name": "FinBox. I",
-            "source": "https://www.ycombinator.com/companies/clickpe"
-          },
-          {
             "name": "FinBox",
             "source": "https://www.ycombinator.com/companies/clickpe"
           }
@@ -4655,7 +4524,7 @@
         "id": "xpay--aniket-gupta",
         "name": "Aniket Gupta",
         "role": "Founder/CEO",
-        "bio": "Founder of xPay - An international payment acceptance solution. In the past, I&#x27;ve started DisruptX Labs, a globally acclaimed dev studio and ingig, an online live streaming platform for musicians. Been running startups for 3 years and probably will for a lifetime more.",
+        "bio": "Founder of xPay - An international payment acceptance solution. In the past, I've started DisruptX Labs, a globally acclaimed dev studio and ingig, an online live streaming platform for musicians. Been running startups for 3 years and probably will for a lifetime more.",
         "education": [
           {
             "institution": "IIT Roorkee",
@@ -4780,7 +4649,7 @@
         "id": "material-depot--manish-reddy",
         "name": "Manish Reddy",
         "role": "Founder",
-        "bio": "Manish earlier worked in Boston Consulting Group (BCG) in India and USA for 3.5 years. He mainly worked with Infrastructure and Technology clients.\n\nPreviously, he was closely involved with his family&#x27;s 30-year old electrical contracting family business.",
+        "bio": "Manish earlier worked in Boston Consulting Group (BCG) in India and USA for 3.5 years. He mainly worked with Infrastructure and Technology clients.\n\nPreviously, he was closely involved with his family's 30-year old electrical contracting family business.",
         "education": [],
         "companies": [
           {
@@ -5713,19 +5582,14 @@
         "id": "clueso--neel-balar",
         "name": "Neel Balar",
         "role": "Founder",
-        "bio": "I&#x27;m Neel, CBO at Clueso. Prior to Clueso, I built and scaled a consumer note-taking app to 20K+ users while in college. I studied Engineering Design and Data Science at IIT Madras. I previously led Asia&#x27;s most advanced student Hyperloop team, where we raised $1.1M from the Indian govt. I also represented India at the SpaceX Hyperloop Pod Competition organized by Elon Musk.",
+        "bio": "I'm Neel, CBO at Clueso. Prior to Clueso, I built and scaled a consumer note-taking app to 20K+ users while in college. I studied Engineering Design and Data Science at IIT Madras. I previously led Asia's most advanced student Hyperloop team, where we raised $1.1M from the Indian govt. I also represented India at the SpaceX Hyperloop Pod Competition organized by Elon Musk.",
         "education": [
           {
             "institution": "IIT Madras",
             "source": "https://www.ycombinator.com/companies/clueso"
           }
         ],
-        "companies": [
-          {
-            "name": "Clueso. Prior",
-            "source": "https://www.ycombinator.com/companies/clueso"
-          }
-        ],
+        "companies": [],
         "links": {
           "linkedin": "https://www.linkedin.com/in/neelbalar7/",
           "twitter": "https://twitter.com/BalarNeel"
@@ -5752,7 +5616,7 @@
         "id": "clueso--prajwal-prakash",
         "name": "Prajwal Prakash",
         "role": "Founder",
-        "bio": "I&#x27;m Prajwal, co-founder at CTO at Clueso. I&#x27;m a Bangalorean and a recent (2022) CS grad from IIT Madras where I graduated top of my batch. I&#x27;ve always loved building products (previously made Desklamp, a consumer notetaking app) and working with nascent technologies (interned at Adobe AI, co-founded a quantum machine learning group in college). When I&#x27;m not thinking about tech, I write stand up sets.",
+        "bio": "I'm Prajwal, co-founder at CTO at Clueso. I'm a Bangalorean and a recent (2022) CS grad from IIT Madras where I graduated top of my batch. I've always loved building products (previously made Desklamp, a consumer notetaking app) and working with nascent technologies (interned at Adobe AI, co-founded a quantum machine learning group in college). When I'm not thinking about tech, I write stand up sets.",
         "education": [
           {
             "institution": "IIT Madras",
@@ -5760,14 +5624,6 @@
           }
         ],
         "companies": [
-          {
-            "name": "CTO",
-            "source": "https://www.ycombinator.com/companies/clueso"
-          },
-          {
-            "name": "Clueso. I&",
-            "source": "https://www.ycombinator.com/companies/clueso"
-          },
           {
             "name": "Adobe AI",
             "source": "https://www.ycombinator.com/companies/clueso"
@@ -5837,7 +5693,7 @@
         "id": "compup--anurag-dixit",
         "name": "Anurag Dixit",
         "role": "Founder",
-        "bio": "Specializing in user research, I love building and scaling technology solutions for the problems I genuinely wish never existed. I&#x27;m passionate about using technology to enhance human capabilities and give them more firepower.\n\nI am currently building HireSure.ai which is a technology breakthrough in white-collar hiring. Stay tuned for more updates from HireSure because the journey has just started.\n\nI love speaking about hiring, candidate experience, hiring brand, and candidate engagement.",
+        "bio": "Specializing in user research, I love building and scaling technology solutions for the problems I genuinely wish never existed. I'm passionate about using technology to enhance human capabilities and give them more firepower.\n\nI am currently building HireSure.ai which is a technology breakthrough in white-collar hiring. Stay tuned for more updates from HireSure because the journey has just started.\n\nI love speaking about hiring, candidate experience, hiring brand, and candidate engagement.",
         "education": [
           {
             "institution": "IIT Kanpur",
@@ -5884,7 +5740,7 @@
         "id": "compup--ramesh-konatham",
         "name": "Ramesh Konatham",
         "role": "Founder",
-        "bio": "Engineering graduate from IITK with 15+ years of experience in IT sales & delivery at IBM. Started as a programmer and quickly learnt the art of client delight and delivered  multi million dollar IT M&A projects in US and APAC geos. Best way to deal with unsolved problems no one  solving is to solve yourself and that&#x27;s the genesis of my entrepreneur journey at HireSure.ai",
+        "bio": "Engineering graduate from IITK with 15+ years of experience in IT sales & delivery at IBM. Started as a programmer and quickly learnt the art of client delight and delivered  multi million dollar IT M&A projects in US and APAC geos. Best way to deal with unsolved problems no one  solving is to solve yourself and that's the genesis of my entrepreneur journey at HireSure.ai",
         "education": [
           {
             "institution": "IIT Kanpur",
@@ -5892,10 +5748,6 @@
           }
         ],
         "companies": [
-          {
-            "name": "IBM. Started",
-            "source": "https://www.ycombinator.com/companies/compup"
-          },
           {
             "name": "IBM",
             "source": "https://www.ycombinator.com/companies/compup"
@@ -6068,7 +5920,7 @@
         "id": "fieldproxy--balakrishna-balasubramanian",
         "name": "Balakrishna Balasubramanian",
         "role": "Founder",
-        "bio": "Worked across a variety of roles in software development, as expected of a tech co-founder.\nLove working on new products and ideas. If it changes the world, great. If it doesn&#x27;t, at least I&#x27;d have some fun.",
+        "bio": "Worked across a variety of roles in software development, as expected of a tech co-founder.\nLove working on new products and ideas. If it changes the world, great. If it doesn't, at least I'd have some fun.",
         "education": [
           {
             "institution": "BITS Pilani",
@@ -6194,7 +6046,7 @@
         "id": "floworks--sudipta-biswas",
         "name": "Sudipta Biswas",
         "role": "Founder",
-        "bio": "I&#x27;m a startup junkie, who loves to build stuffs. I&#x27;m passionate about physics and technology, I previously built an AI referee, holds a patent and journal publication.\n\nI am a graduate of Indian Institute of Technology Kharagpur (IIT Kgp). I started my career at Goldman Sachs as a Quantitative Strat. My first startup was Engphile Labs where I utilised AI to solve umpiring errors in live sports. I have also built multiple tax filing products for India’s business at Cleartax.",
+        "bio": "I'm a startup junkie, who loves to build stuffs. I'm passionate about physics and technology, I previously built an AI referee, holds a patent and journal publication.\n\nI am a graduate of Indian Institute of Technology Kharagpur (IIT Kgp). I started my career at Goldman Sachs as a Quantitative Strat. My first startup was Engphile Labs where I utilised AI to solve umpiring errors in live sports. I have also built multiple tax filing products for India’s business at Cleartax.",
         "education": [
           {
             "institution": "IIT Kharagpur",
@@ -6433,19 +6285,14 @@
         "id": "peoplebox--abhinav-chugh",
         "name": "Abhinav Chugh",
         "role": "Founder",
-        "bio": "Abhinav is Co-Founder & CEO at Peoplebox. Previously co-founded VideoCrisp in Dublin - a cloud-based video creation platform recognised as one of the world&#x27;s top 50 startups, featured in PBS and Silicon Republic. Also built Waybiz, a B2B trust marketplace spanning 80,000+ businesses across 110 countries. Holds a B.Tech from IIT Delhi and an MBA from UCD Smurfit Business School. Invited to the U.S. International Visitor Leadership Program (IVLP). Passionate about AI, startups & building globally.",
+        "bio": "Abhinav is Co-Founder & CEO at Peoplebox. Previously co-founded VideoCrisp in Dublin - a cloud-based video creation platform recognised as one of the world's top 50 startups, featured in PBS and Silicon Republic. Also built Waybiz, a B2B trust marketplace spanning 80,000+ businesses across 110 countries. Holds a B.Tech from IIT Delhi and an MBA from UCD Smurfit Business School. Invited to the U.S. International Visitor Leadership Program (IVLP). Passionate about AI, startups & building globally.",
         "education": [
           {
             "institution": "IIT Delhi",
             "source": "https://www.ycombinator.com/companies/peoplebox"
           }
         ],
-        "companies": [
-          {
-            "name": "Peoplebox. Previously",
-            "source": "https://www.ycombinator.com/companies/peoplebox"
-          }
-        ],
+        "companies": [],
         "links": {
           "linkedin": "https://www.linkedin.com/in/abhinavchugh/",
           "twitter": "https://twitter.com/abhichugh"
@@ -6472,7 +6319,7 @@
         "id": "peoplebox--alagu-m",
         "name": "Alagu M",
         "role": "Founder",
-        "bio": "Alagu is Co-Founder at Peoplebox. Previously co-founded Askmile, India&#x27;s popular online relationship counseling platform, and Markupwand (YCS22) a PSD to HTML software. Before founding, he led product at Practo driving 1M+ app downloads and expansion to 10 countries. Holds an engineering degree from NIT Trichy. Passionate about AI, badminton, yoga and Sushi.",
+        "bio": "Alagu is Co-Founder at Peoplebox. Previously co-founded Askmile, India's popular online relationship counseling platform, and Markupwand (YCS22) a PSD to HTML software. Before founding, he led product at Practo driving 1M+ app downloads and expansion to 10 countries. Holds an engineering degree from NIT Trichy. Passionate about AI, badminton, yoga and Sushi.",
         "education": [
           {
             "institution": "NIT Trichy",
@@ -6480,10 +6327,6 @@
           }
         ],
         "companies": [
-          {
-            "name": "Peoplebox. Previously",
-            "source": "https://www.ycombinator.com/companies/peoplebox"
-          },
           {
             "name": "Practo",
             "source": "https://www.ycombinator.com/companies/peoplebox"
@@ -6542,7 +6385,7 @@
         "id": "reclaim-protocol--madhavan-malolan",
         "name": "Madhavan Malolan",
         "role": "Founder",
-        "bio": "I primarily lead product, engineering and research.\n\nAt Reclaim, we developed ground breaking technology in AI and Cryptography to slash verification costs. We&#x27;ve built a global, instantaneous and compliant verification system with no human in the loop, and thus costs less than a dollar per verification. \n\nWe primarily apply this technology to verify education, employment, financial background and shopping history of users. Large enterprises with billions of dollars of revenues use Reclaim in",
+        "bio": "I primarily lead product, engineering and research.\n\nAt Reclaim, we developed ground breaking technology in AI and Cryptography to slash verification costs. We've built a global, instantaneous and compliant verification system with no human in the loop, and thus costs less than a dollar per verification. \n\nWe primarily apply this technology to verify education, employment, financial background and shopping history of users. Large enterprises with billions of dollars of revenues use Reclaim in",
         "education": [],
         "companies": [],
         "links": {
@@ -6613,7 +6456,7 @@
       "Healthcare"
     ],
     "stage": "early",
-    "city": "MH",
+    "city": "Maharashtra",
     "teamSize": 13,
     "hiring": false,
     "batch": "Winter 2022",
@@ -7232,7 +7075,7 @@
       "B2B"
     ],
     "stage": "growth",
-    "city": "TS",
+    "city": "Telangana",
     "teamSize": 120,
     "hiring": true,
     "batch": "Summer 2020",
@@ -7764,7 +7607,7 @@
       "Transportation"
     ],
     "stage": "early",
-    "city": "MH",
+    "city": "Maharashtra",
     "teamSize": 15,
     "hiring": false,
     "batch": "Winter 2020",
@@ -8239,7 +8082,7 @@
         "id": "marketfeed--sooraj-elamana",
         "name": "Sooraj Elamana",
         "role": "Founder",
-        "bio": "Building India&#x27;s Largest Community of Financially Independent & Responsible Individuals.",
+        "bio": "Building India's Largest Community of Financially Independent & Responsible Individuals.",
         "education": [],
         "companies": [],
         "links": {
@@ -8334,12 +8177,7 @@
         "role": "Founder",
         "bio": "Currently Co-founder at Medpiper. Worked as a Business Consultant building products to enable clients streamline their sales and distribution process.",
         "education": [],
-        "companies": [
-          {
-            "name": "Medpiper. Worked",
-            "source": "https://www.ycombinator.com/companies/medpiper-technologies-inc"
-          }
-        ],
+        "companies": [],
         "links": {
           "linkedin": "https://www.linkedin.com/in/pranaysuyash/"
         },
@@ -8400,7 +8238,7 @@
         "id": "paasa--nitish-sahni",
         "name": "Nitish Sahni",
         "role": "Founder/CEO",
-        "bio": "I like building simple fintech products. Previously SWE at SoFi. Berkeley EECS &#x27;23.",
+        "bio": "I like building simple fintech products. Previously SWE at SoFi. Berkeley EECS '23.",
         "education": [
           {
             "institution": "UC Berkeley",
@@ -8409,7 +8247,7 @@
         ],
         "companies": [
           {
-            "name": "SoFi. Berkeley EECS",
+            "name": "SoFi",
             "source": "https://www.ycombinator.com/companies/paasa"
           }
         ],

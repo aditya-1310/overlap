@@ -1,4 +1,4 @@
-import { candidateEmails, providerOf } from "../lib/emailFinder/emailFinder";
+import { candidateEmails, providerOf } from "../lib/emailFinder/emailFinder.js";
 
 export type MxResolver = (domain: string) => Promise<{ exchange: string; priority: number }[]>;
 

@@ -16,7 +16,9 @@ describe("handleSend", () => {
     expect(sent).toHaveLength(1);
     expect(sent[0]!.to).toBe("me@gmail.com");
     expect(sent[0]!.subject).toBe("[test for priya@bolna.ai] iit bombay alum");
-    expect(res.body).toMatchObject({ deliveredTo: "me@gmail.com", intendedFor: "priya@bolna.ai", safeMode: true });
+    // The public response never reveals the owner's full inbox address.
+    expect(res.body).toMatchObject({ deliveredTo: "m*@gmail.com", intendedFor: "priya@bolna.ai", safeMode: true });
+    expect(JSON.stringify(res.body)).not.toContain("me@gmail.com");
   });
 
   it("stays in safe mode for any SAFE_MODE value other than the exact string 'false'", async () => {

@@ -49,6 +49,17 @@ const AI_TELLS: RegExp[] = [
 ];
 
 const strip = (w: string) => w.replace(/^[^\p{L}\p{N}]+|[^\p{L}\p{N}%]+$/gu, "").replace(/'s$/i, "");
+const escapeRe = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+
+// True when `phrase` occurs in `text` as whole words: "Go" is not in "good", "Ash" is not in "Asha".
+export function containsPhrase(text: string, phrase: string): boolean {
+  const p = phrase.trim();
+  if (!p) return false;
+  return new RegExp(`(?<![\\p{L}\\p{N}])${escapeRe(p)}(?![\\p{L}\\p{N}])`, "iu").test(text);
+}
+
+const NUMBER = /\d[\d,.]*%?(?![\d])/g;
+const numbersIn = (text: string) => new Set([...text.matchAll(NUMBER)].map((m) => m[0].replace(/[.,]$/, "")));
 
 export function validateDraft(body: string, allowed: AllowedFacts): Issue[] {
   if (!body.trim()) return [{ kind: "empty", message: "The draft is empty." }];
@@ -56,6 +67,7 @@ export function validateDraft(body: string, allowed: AllowedFacts): Issue[] {
   const issues: Issue[] = [];
   const allowedText = allowed.terms.join(" \n ").toLowerCase();
   const allowedWords = new Set(allowedText.split(/[^\p{L}\p{N}%.+#-]+/u).map(strip).filter(Boolean));
+  const allowedNumbers = numbersIn(allowedText);
   const flagged = new Set<string>();
   const unsupported = (token: string) => {
     const key = token.toLowerCase();
@@ -66,7 +78,7 @@ export function validateDraft(body: string, allowed: AllowedFacts): Issue[] {
 
   // 1. Known companies and institutions anywhere, including at the start of a sentence.
   for (const f of extractFacts(body)) {
-    if ((f.kind === "company" || f.kind === "education") && !allowedText.includes(f.value.toLowerCase())) unsupported(f.value);
+    if ((f.kind === "company" || f.kind === "education") && !containsPhrase(allowedText, f.value)) unsupported(f.value);
   }
 
   // 2. Capitalised words in the middle of a sentence: names of people, places and companies.
@@ -76,7 +88,7 @@ export function validateDraft(body: string, allowed: AllowedFacts): Issue[] {
       const w = strip(raw);
       if (!w || !/^\p{Lu}/u.test(w)) return;
       const lw = w.toLowerCase();
-      if (NEUTRAL.has(lw) || allowedWords.has(lw) || allowedText.includes(lw)) return;
+      if (NEUTRAL.has(lw) || allowedWords.has(lw) || containsPhrase(allowedText, lw)) return;
       unsupported(w);
     });
   }
@@ -84,7 +96,7 @@ export function validateDraft(body: string, allowed: AllowedFacts): Issue[] {
   // 3. Numbers, except durations such as "15-minute".
   for (const m of body.matchAll(/\d[\d,.]*%?(?![\d])(?!\s?-?\s?(?:min|minute|minutes)\b)/g)) {
     const n = m[0].replace(/[.,]$/, "");
-    if (!allowedText.includes(n.toLowerCase())) unsupported(n);
+    if (!allowedNumbers.has(n)) unsupported(n);
   }
 
   for (const re of AI_TELLS) {

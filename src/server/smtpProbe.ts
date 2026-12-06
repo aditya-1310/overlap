@@ -8,6 +8,27 @@ export interface ProbeOptions {
   timeoutMs?: number;
 }
 
+export interface SmtpReply {
+  code: number;
+  text: string; // the full reply, continuation lines included
+}
+
+const MAILBOX_UNKNOWN = /user unknown|unknown user|does not exist|doesn't exist|no such (user|mailbox|recipient)|recipient (rejected|not found)|invalid recipient|mailbox (unavailable|not found)|address rejected/i;
+const POLICY = /block|spamhaus|banned|blacklist|blocklist|denied|relay|policy|reputation|spam/i;
+
+// Only an answer about the mailbox itself counts as "reject". Policy blocks (5.7.x, blocklists,
+// relay denial) say nothing about whether the mailbox exists, so they stay "unknown".
+export function classifyRcpt({ code, text }: SmtpReply): ProbeResult {
+  if (code >= 200 && code < 300) return "accept";
+  if (code < 500 || code >= 600) return "unknown";
+  if (/\b5\.1\.\d{1,3}\b/.test(text)) return "reject";
+  // Microsoft 365 directory-based edge blocking: "550 5.4.1 Recipient address rejected: Access denied"
+  // means the mailbox is not in the tenant's directory, despite the policy-sounding wording.
+  if (/\b5\.4\.1\b/.test(text) && /recipient address rejected/i.test(text)) return "reject";
+  if (POLICY.test(text)) return "unknown";
+  return MAILBOX_UNKNOWN.test(text) ? "reject" : "unknown";
+}
+
 const SAFE_ADDRESS = /^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$/;
 
 // Asks a mail server whether each mailbox exists: EHLO, MAIL FROM, RCPT TO per address, QUIT.
@@ -21,7 +42,7 @@ export async function smtpProbe(host: string, emails: string[], opts: ProbeOptio
   sock.setEncoding("utf8");
 
   let buffer = "";
-  let waiter: { resolve: (code: number) => void; reject: (e: Error) => void } | null = null;
+  let waiter: { resolve: (r: SmtpReply) => void; reject: (e: Error) => void } | null = null;
   let failure: Error | null = null;
 
   const failAll = (e: Error) => {
@@ -34,8 +55,9 @@ export async function smtpProbe(host: string, emails: string[], opts: ProbeOptio
     // A complete reply ends with a line "NNN text" (no dash after the code).
     const m = buffer.match(/(?:^|\r\n)(\d{3}) [^\r\n]*\r\n$/);
     if (m && waiter) {
+      const text = buffer.replace(/\r\n$/, "");
       buffer = "";
-      waiter.resolve(Number(m[1]));
+      waiter.resolve({ code: Number(m[1]), text });
       waiter = null;
     }
   });
@@ -43,7 +65,7 @@ export async function smtpProbe(host: string, emails: string[], opts: ProbeOptio
   sock.on("close", () => failAll(new Error("connection closed by server")));
 
   const reply = () =>
-    new Promise<number>((resolve, reject) => {
+    new Promise<SmtpReply>((resolve, reject) => {
       if (failure) return reject(failure);
       const timer = setTimeout(() => reject(new Error(`SMTP timed out after ${timeoutMs} ms`)), timeoutMs);
       waiter = {
@@ -58,18 +80,17 @@ export async function smtpProbe(host: string, emails: string[], opts: ProbeOptio
 
   try {
     const greet = await reply();
-    if (greet !== 220) throw new Error(`unexpected greeting ${greet}`);
-    if ((await command(`EHLO ${opts.heloName}`)) !== 250) throw new Error("EHLO refused");
+    if (greet.code !== 220) throw new Error(`unexpected greeting ${greet.code}`);
+    if ((await command(`EHLO ${opts.heloName}`)).code !== 250) throw new Error("EHLO refused");
     const results: Record<string, ProbeResult> = {};
-    if ((await command(`MAIL FROM:<${opts.mailFrom}>`)) !== 250) {
+    if ((await command(`MAIL FROM:<${opts.mailFrom}>`)).code !== 250) {
       for (const e of emails) results[e] = "unknown";
     } else {
       for (const e of emails) {
-        const code = await command(`RCPT TO:<${e}>`);
-        results[e] = code >= 200 && code < 300 ? "accept" : code >= 500 ? "reject" : "unknown";
+        results[e] = classifyRcpt(await command(`RCPT TO:<${e}>`));
       }
     }
-    await command("QUIT").catch(() => 221);
+    await command("QUIT").catch(() => null);
     return results;
   } finally {
     sock.removeAllListeners("close");

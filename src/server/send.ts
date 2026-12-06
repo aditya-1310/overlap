@@ -30,6 +30,9 @@ const MAX_SUBJECT = 200;
 
 const fail = (status: number, error: string): SendResult => ({ status, body: { error } });
 
+// "me@gmail.com" -> "m*@gmail.com": enough for the owner to recognise, useless to a visitor.
+const mask = (email: string) => email.replace(/^(.)[^@]*/, "$1*");
+
 export async function handleSend(method: string, payload: unknown, env: SendEnv, transport: MailTransport): Promise<SendResult> {
   if (method !== "POST") return fail(405, "Use POST.");
   const owner = env.OWNER_EMAIL?.trim();
@@ -65,5 +68,5 @@ export async function handleSend(method: string, payload: unknown, env: SendEnv,
   } catch {
     return fail(502, "The mail server rejected the message. Check the server's SMTP settings.");
   }
-  return { status: 200, body: { deliveredTo: deliverTo, intendedFor: recipient, safeMode } };
+  return { status: 200, body: { deliveredTo: safeMode ? mask(deliverTo) : deliverTo, intendedFor: recipient, safeMode } };
 }

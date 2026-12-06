@@ -57,9 +57,14 @@ export function domainOf(url: string | undefined): string {
   }
 }
 
+// "India" as a whole word, so "Indianapolis" and "Indiana" never pass.
+export function isIndiaLocation(locations: string | undefined): boolean {
+  return /\bIndia\b/i.test(locations ?? "");
+}
+
 function indianCity(locations: string | undefined): string {
   const parts = (locations ?? "").split(";").map((s) => s.trim());
-  const india = parts.find((p) => /India/i.test(p)) ?? parts[0] ?? "";
+  const india = parts.find((p) => isIndiaLocation(p)) ?? parts[0] ?? "";
   return india.split(",")[0]?.trim() ?? "";
 }
 

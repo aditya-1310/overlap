@@ -3,13 +3,21 @@ import { Link, useParams } from "react-router-dom";
 import { useApp, type MxApiResponse } from "../context/AppContext";
 import { rankFounders } from "../lib/match/rank";
 import { safeHttpUrl } from "../lib/safeUrl";
-import type { Profile } from "../lib/types";
+import type { EmailStatus, Profile } from "../lib/types";
 
 const FALLBACK_PROFILE: Profile = {
   name: "Candidate",
   facts: [],
   targetRoles: ["engineering"],
   sectors: [],
+};
+
+const STATUS_LABEL: Record<EmailStatus, string> = {
+  verified: "Mailbox confirmed",
+  risky: "Catch-all domain, best guess",
+  invalid: "Rejected by mail server",
+  unknown: "Server would not confirm",
+  unchecked: "Not checked yet",
 };
 
 function ExternalCite({ url, label }: { url: string; label?: string }) {
@@ -153,18 +161,19 @@ export function FounderProfileView() {
             <div className="well" style={{ marginTop: "var(--space-xs)", display: "grid", gap: "var(--space-xs)" }}>
               <div className="row-actions">
                 <span className="fig" style={{ fontWeight: 500 }}>
-                  {founder.email.best ?? founder.email.candidates[0] ?? "No candidate"}
+                  {founder.email.status === "invalid"
+                    ? "No working address found"
+                    : (founder.email.best ?? founder.email.candidates[0] ?? "No candidate")}
                 </span>
-                <span className={founder.email.status === "verified" ? "stamp-settled" : "tag"}>
-                  {founder.email.status === "verified"
-                    ? `SMTP verified (${founder.email.provider ?? "MX"})`
-                    : founder.email.status === "risky"
-                      ? `Catch-all domain (${founder.email.provider ?? "MX"})`
-                      : founder.email.status}
+                <span className={founder.email.status === "verified" ? "stamp-settled" : founder.email.status === "invalid" ? "tag tag--warn" : "tag"}>
+                  {STATUS_LABEL[founder.email.status]}
+                  {founder.email.provider ? ` (${founder.email.provider})` : ""}
                 </span>
               </div>
               <p className="page-sub">
-                Candidate patterns for {startup.domain}: {founder.email.candidates.join(", ")}
+                {founder.email.status === "invalid"
+                  ? `The mail server rejected every pattern we tried: ${founder.email.candidates.join(", ")}`
+                  : `Patterns for ${startup.domain}, most likely first: ${founder.email.candidates.join(", ")}`}
               </p>
               <div className="row-actions">
                 <button
@@ -207,7 +216,7 @@ export function FounderProfileView() {
           <dl className="meta-dl">
             <div>
               <dt>Sector</dt>
-              <dd>{startup.subindustry ?? startup.industry}</dd>
+              <dd>{(startup.subindustry ?? startup.industry).replaceAll(" -> ", " / ")}</dd>
             </div>
             <div>
               <dt>Stage and batch</dt>
@@ -250,6 +259,10 @@ export function FounderProfileView() {
               <div>
                 <dt>Sector &amp; skills (25%)</dt>
                 <dd className="fig">{Math.round(components.S * 100)}%</dd>
+              </div>
+              <div>
+                <dt>Role fit (5%)</dt>
+                <dd className="fig">{Math.round(components.R * 100)}%</dd>
               </div>
               <div>
                 <dt>City &amp; hiring (20%)</dt>

@@ -11,6 +11,7 @@ const TABS: { id: "all" | Status; label: string }[] = [
   { id: "replied", label: "Replied" },
   { id: "meeting", label: "Meeting" },
   { id: "closed", label: "Closed" },
+  { id: "bounced", label: "Bounced" },
 ];
 
 export function TrackerView() {
@@ -38,6 +39,7 @@ export function TrackerView() {
 
   const counts = useMemo(() => summarize(contacts), [contacts]);
   const due = useMemo(() => dueFollowUps(contacts, new Date()), [contacts]);
+  const dueIds = useMemo(() => new Set(due.map((c) => c.founderId)), [due]);
 
   const visible = useMemo(
     () => (activeTab === "all" ? contacts : contacts.filter((c) => c.status === activeTab)),
@@ -192,11 +194,19 @@ export function TrackerView() {
                       </td>
                       <td>
                         <span className={c.status === "sent" || c.status === "replied" || c.status === "meeting" ? "stamp-settled" : "tag"}>
-                          {c.status}
+                          {TABS.find((t) => t.id === c.status)?.label ?? c.status}
                         </span>
                       </td>
                       <td className="fig">
-                        {c.followUpAt ? new Date(c.followUpAt).toISOString().slice(0, 10) : "None"}
+                        {c.followUpAt
+                          ? new Date(c.followUpAt).toLocaleDateString("en-IN", { day: "numeric", month: "short" })
+                          : "None"}
+                        {dueIds.has(c.founderId) && (
+                          <>
+                            {" "}
+                            <span className="tag tag--warn">Due</span>
+                          </>
+                        )}
                       </td>
                       <td>
                         {notes.length > 0 && (

@@ -93,3 +93,24 @@ describe("extractFacts: evidence and robustness", () => {
     expect(values("<script>alert(1)</script> IIT Madras", "education")).toEqual(["IIT Madras"]);
   });
 });
+
+describe("extractFacts: does not invent employers", () => {
+  it("stops a company name at the end of its sentence", () => {
+    expect(values("Software Intern at Razorpay. Built payout dashboards", "company")).toEqual(["Razorpay"]);
+    expect(values("Previously an engineer at General Motors. He studied at IIT Delhi", "company")).toEqual(["General Motors"]);
+  });
+
+  it("keeps a dotted company name that is one word", () => {
+    expect(values("Founding Engineer at Peoplebox.ai (2023)", "company")).toEqual(["Peoplebox.ai"]);
+  });
+
+  it("does not read cloud skills as employers", () => {
+    expect(values("Skills: TypeScript, AWS, Google Cloud, Docker", "company")).toEqual([]);
+    expect(values("Skills: TypeScript, AWS, Google Cloud, Docker", "skill")).toEqual(["TypeScript", "AWS", "GCP", "Docker"]);
+  });
+
+  it("does not turn the sample CV's AWS skill into 'worked at Amazon'", () => {
+    const cv = "Software Engineering Intern at Razorpay (May 2025 - Jul 2025)\nSkills: TypeScript, React, Node.js, Python, PostgreSQL, Docker, AWS, LLMs";
+    expect(values(cv, "company")).toEqual(["Razorpay"]);
+  });
+});

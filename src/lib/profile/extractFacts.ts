@@ -19,8 +19,13 @@ const SKILL = compile(SKILLS);
 
 const GENERIC_INSTITUTION =
   /((?:[A-Z][A-Za-z.&'-]*\s+){1,5}(?:University|Institute|College)(?:\s+(?:of|and|for|&)\s+[A-Z][A-Za-z.&'-]*(?:\s+(?:and\s+)?[A-Z][A-Za-z.&'-]*){0,4})?)/g;
-const AT_COMPANY = /(?:^|\s)(?:at|@)\s+([A-Z][\w&.'-]*(?:\s+[A-Z][\w&.'-]*){0,3})/g;
-const EX_COMPANY = /\bex-([A-Z][\w&.'-]*)/g;
+// A name word may hold a dot only inside it ("Peoplebox.ai"), so a name stops at the end of its
+// sentence: "at General Motors. He ..." gives "General Motors".
+const NAME_WORD = String.raw`[A-Z][\w&'-]*(?:\.[\w&'-]+)*`;
+const AT_COMPANY = new RegExp(String.raw`(?:^|\s)(?:at|@)\s+(${NAME_WORD}(?:\s+${NAME_WORD}){0,3})`, "g");
+const EX_COMPANY = new RegExp(String.raw`\bex-(${NAME_WORD})`, "g");
+// "Skills: ..." lines list tools, not employers.
+const SKILLS_LABEL = /^\s*(?:skills?|tech(?:nical)?\s+stack|stack|technolog(?:y|ies)|tools|languages|frameworks)\b[^:]{0,30}:/i;
 const LEGAL_SUFFIX = /\s+(?:Pvt|Private|Ltd|Limited|Inc|LLC|LLP|Corp|Co)\.?$/;
 const NOT_A_COMPANY = /^(?:The|A|An|Present|Home|Work|Night|Scale|Least|Once|Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Sept|Oct|Nov|Dec)\b/;
 const EDU_WORDS = /\b(?:University|Institute|College|School|IIT|NIT|IIIT|IIM|BITS)\b/;
@@ -68,9 +73,14 @@ function factsFromLine(line: string, lineNo: number): Hit[] {
     if (name.split(/\s+/).length >= 2) add("education", name, m.index ?? 0);
   }
 
-  // Companies: known names, "role at Company", and "ex-Company".
-  dictHits(line, COMP).forEach((h) => add("company", h.value, h.index));
-  for (const re of [AT_COMPANY, EX_COMPANY]) {
+  // Companies: known names, "role at Company", and "ex-Company". Skills are masked first so
+  // "AWS" or "Google Cloud" never reads as an employer.
+  const skills = dictHits(line, SKILL);
+  let noSkills = line;
+  for (const h of skills) noSkills = noSkills.replace(h.text, " ".repeat(h.text.length));
+  const skillsLine = SKILLS_LABEL.test(line);
+  if (!skillsLine) dictHits(noSkills, COMP).forEach((h) => add("company", h.value, h.index));
+  for (const re of skillsLine ? [] : [AT_COMPANY, EX_COMPANY]) {
     for (const m of line.matchAll(re)) {
       let name = (m[1] ?? "").replace(/[,.;:)]+$/, "");
       while (LEGAL_SUFFIX.test(name)) name = name.replace(LEGAL_SUFFIX, "");
@@ -81,7 +91,7 @@ function factsFromLine(line: string, lineNo: number): Hit[] {
   }
 
   // Skills.
-  dictHits(line, SKILL).forEach((h) => add("skill", h.value, h.index));
+  skills.forEach((h) => add("skill", h.value, h.index));
   if (looksLikeSkillList(line)) {
     for (const m of line.matchAll(/(?<![\w])Go(?![\w])/g)) add("skill", "Go", m.index ?? 0);
   }

@@ -193,7 +193,7 @@ describe("Overlap end-to-end UI flow (TDD)", () => {
     const bodyBox = (await screen.findByLabelText(/email body/i)) as HTMLTextAreaElement;
     expect(bodyBox.value).toContain("IIT Bombay");
     expect(bodyBox.value).not.toContain("Rust");
-    expect(screen.getByText(/every claim verified/i)).toBeInTheDocument();
+    expect(screen.getByText(/no unsupported names or numbers/i)).toBeInTheDocument();
 
     // Break-it test: inject an invented company, invented metric, em-dash, and AI-tell!
     const cleanBody = bodyBox.value;
@@ -212,9 +212,22 @@ describe("Overlap end-to-end UI flow (TDD)", () => {
     await user.click(screen.getByRole("button", { name: /reset to fact-only draft/i }));
     expect((screen.getByLabelText(/email body/i) as HTMLTextAreaElement).value).toBe(cleanBody);
 
-    await user.click(screen.getByRole("button", { name: /send test email to my inbox/i }));
-    expect(await screen.findByText(/delivered in safe mode to asha@example\.com/i)).toBeInTheDocument();
+    // A safe-mode test copy goes to the server's own inbox and does NOT mark the founder as contacted.
+    await user.click(screen.getByRole("button", { name: /send test copy/i }));
+    expect(await screen.findByText(/test copy delivered to asha@example\.com/i)).toBeInTheDocument();
     expect(sentPayloads).toHaveLength(1);
+    expect((await store.getContact("composio--soham-ganatra"))?.status).not.toBe("sent");
+
+    // The brief forbids emailing real founders: Gmail opens a test addressed to the user, tagged with
+    // the intended founder, and the user marks it sent for the tracker.
+    const gmail = screen.getByRole("link", { name: /test in gmail/i });
+    const href = gmail.getAttribute("href")!;
+    expect(href).toContain("to=asha%40example.com");
+    expect(href).not.toContain("to=soham");
+    expect(decodeURIComponent(href)).toContain("[test for soham@composio.dev]");
+    expect(gmail.getAttribute("target")).toBe("_blank");
+    await user.click(screen.getByRole("button", { name: /mark as sent/i }));
+    expect(await screen.findByRole("button", { name: /marked as sent/i })).toBeDisabled();
 
     // Navigate to Outreach tracker and mark as replied.
     await user.click(screen.getByRole("link", { name: /tracker/i }));
@@ -223,5 +236,80 @@ describe("Overlap end-to-end UI flow (TDD)", () => {
     const trackerTable = screen.getByRole("table");
     expect(await within(trackerTable).findByText(/^replied$/i)).toBeInTheDocument();
     expect(within(trackerTable).getByText("None")).toBeInTheDocument();
+  });
+
+  it("keeps the user's edits when the local model cannot load", async () => {
+    const user = userEvent.setup();
+    const store = createStore(`ui-db-${Math.random()}`);
+    await store.saveProfile({ name: "Asha Rao", facts: [], targetRoles: ["engineering"], sectors: [] });
+    render(
+      <MemoryRouter initialEntries={["/draft/composio--soham-ganatra"]}>
+        <App store={store} startups={TEST_STARTUPS} loadLlm={() => Promise.reject(new Error("no WebGPU"))} />
+      </MemoryRouter>,
+    );
+    const body = (await screen.findByLabelText(/email body/i)) as HTMLTextAreaElement;
+    await user.type(body, " PS: my own line");
+    await user.click(screen.getByRole("button", { name: /rewrite with local/i }));
+    expect(await screen.findByText(/no WebGPU/i)).toBeInTheDocument();
+    expect((screen.getByLabelText(/email body/i) as HTMLTextAreaElement).value).toContain("PS: my own line");
+  });
+
+  it("asks for a background before drafting instead of signing as a placeholder", async () => {
+    render(
+      <MemoryRouter initialEntries={["/draft/composio--soham-ganatra"]}>
+        <App store={createStore(`ui-db-${Math.random()}`)} startups={TEST_STARTUPS} />
+      </MemoryRouter>,
+    );
+    expect(await screen.findByRole("link", { name: /add your background/i })).toBeInTheDocument();
+    expect(screen.queryByLabelText(/email body/i)).not.toBeInTheDocument();
+  });
+
+  it("does not offer an address that the mail server rejected", async () => {
+    const store = createStore(`ui-db-${Math.random()}`);
+    await store.saveProfile({ name: "Asha Rao", facts: [], targetRoles: ["engineering"], sectors: [] });
+    const raj = TEST_STARTUPS[1]!.founders[0]!;
+    const rejected: Startup[] = [
+      { ...TEST_STARTUPS[1]!, founders: [{ ...raj, email: { candidates: ["raj@otherco.in"], best: null, status: "invalid", confidence: 0 } }] },
+    ];
+    render(
+      <MemoryRouter initialEntries={["/draft/other-co--raj-patel"]}>
+        <App store={store} startups={rejected} />
+      </MemoryRouter>,
+    );
+    expect(await screen.findByText(/no working address found/i)).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: /test in gmail/i }).getAttribute("href")).not.toContain("raj%40otherco.in");
+  });
+
+  it("shows one founder per startup by default and every co-founder on request", async () => {
+    const user = userEvent.setup();
+    const store = createStore(`ui-db-${Math.random()}`);
+    await store.saveProfile({ name: "Asha Rao", facts: [], targetRoles: ["engineering"], sectors: [] });
+    const composio = TEST_STARTUPS[0]!;
+    const cofounder = { ...composio.founders[0]!, id: "composio--karan-vaidya", name: "Karan Vaidya", role: "Co-founder & CEO" };
+    const twoFounders: Startup[] = [{ ...composio, founders: [...composio.founders, cofounder] }, TEST_STARTUPS[1]!];
+    render(
+      <MemoryRouter initialEntries={["/matches"]}>
+        <App store={store} startups={twoFounders} />
+      </MemoryRouter>,
+    );
+    expect(await screen.findByText("Soham Ganatra")).toBeInTheDocument();
+    expect(screen.queryByText("Karan Vaidya")).not.toBeInTheDocument();
+    await user.click(screen.getByRole("checkbox", { name: /show every co-founder/i }));
+    expect(screen.getByText("Karan Vaidya")).toBeInTheDocument();
+  });
+
+  it("finds a co-founder by name without the every-co-founder toggle", async () => {
+    const store = createStore(`ui-db-${Math.random()}`);
+    await store.saveProfile({ name: "Asha Rao", facts: [], targetRoles: ["engineering"], sectors: [] });
+    const composio = TEST_STARTUPS[0]!;
+    const cofounder = { ...composio.founders[0]!, id: "composio--karan-vaidya", name: "Karan Vaidya", role: "Co-founder & CEO" };
+    const twoFounders: Startup[] = [{ ...composio, founders: [...composio.founders, cofounder] }, TEST_STARTUPS[1]!];
+    render(
+      <MemoryRouter initialEntries={["/matches?q=karan"]}>
+        <App store={store} startups={twoFounders} />
+      </MemoryRouter>,
+    );
+    expect(await screen.findByText("Karan Vaidya")).toBeInTheDocument();
+    expect(screen.queryByText("Soham Ganatra")).not.toBeInTheDocument();
   });
 });

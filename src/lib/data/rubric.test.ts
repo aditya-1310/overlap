@@ -1,4 +1,4 @@
-import { scoreRubric, normalizeYcCompany } from "./rubric";
+import { scoreRubric, normalizeYcCompany, isIndiaLocation } from "./rubric";
 
 const base = {
   id: 1,
@@ -65,5 +65,24 @@ describe("normalizeYcCompany", () => {
   it("returns an empty domain for a missing website instead of throwing", () => {
     const s = normalizeYcCompany({ ...base, website: "" });
     expect(s.domain).toBe("");
+  });
+});
+
+describe("isIndiaLocation", () => {
+  it("matches India as a whole word", () => {
+    expect(isIndiaLocation("Bengaluru, KA, India")).toBe(true);
+    expect(isIndiaLocation("San Francisco, CA, USA; Mumbai, MH, India")).toBe(true);
+    expect(isIndiaLocation("India")).toBe(true);
+  });
+
+  it("does not match Indianapolis or other substrings", () => {
+    expect(isIndiaLocation("Indianapolis, IN, USA")).toBe(false);
+    expect(isIndiaLocation("Indiana, USA")).toBe(false);
+    expect(isIndiaLocation(undefined)).toBe(false);
+  });
+
+  it("does not pick an Indianapolis part as the Indian city", () => {
+    const c = normalizeYcCompany({ ...base, all_locations: "Indianapolis, IN, USA; Pune, MH, India" });
+    expect(c.city).toBe("Pune");
   });
 });

@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from "react";
-import { Link, NavLink, Navigate, Route, Routes } from "react-router-dom";
+import { Link, NavLink, Navigate, Route, Routes, useLocation } from "react-router-dom";
 import curatedStartups from "./data/startups.json";
 import {
   AppContext,
@@ -42,8 +42,8 @@ const defaultSendApi: SendApi = async (payload) => {
 
 const defaultMxApi: MxApi = async (domain, name) => {
   const res = await fetch(`/api/mx?domain=${encodeURIComponent(domain)}&name=${encodeURIComponent(name)}`);
-  const data = (await res.json()) as Record<string, unknown>;
-  if (!res.ok) throw new Error(typeof data.error === "string" ? data.error : "MX lookup failed");
+  const data = (await res.json().catch(() => ({}))) as Record<string, unknown>;
+  if (!res.ok) throw new Error(typeof data.error === "string" ? data.error : `MX lookup failed (${res.status})`);
   return {
     domain: String(data.domain ?? domain),
     hasMail: Boolean(data.hasMail),
@@ -52,6 +52,15 @@ const defaultMxApi: MxApi = async (domain, name) => {
     candidates: Array.isArray(data.candidates) ? (data.candidates as string[]) : [],
   };
 };
+
+// Each screen opens at its top, not at the previous screen's scroll position.
+function ScrollToTop() {
+  const { pathname } = useLocation();
+  useEffect(() => {
+    if (typeof window.scrollTo === "function") window.scrollTo(0, 0);
+  }, [pathname]);
+  return null;
+}
 
 export interface AppProps {
   store?: Store;
@@ -157,6 +166,7 @@ export function App({
         loadLlm,
       }}
     >
+      <ScrollToTop />
       <div className="desk-shell">
         <header className="topbar">
           <div className="container topbar__inner">

@@ -65,4 +65,46 @@ describe("curated Indian startup dataset (src/data/startups.json)", () => {
       expect(f.email.checkedAt).toBeTruthy();
     }
   });
+
+  describe("cleaned data invariants", () => {
+    const load = () => JSON.parse(readFileSync(DATASET_PATH, "utf8")) as Startup[];
+
+    it("has no run-on sentence fragments in company names", () => {
+      for (const c of load().flatMap((s) => s.founders.flatMap((f) => f.companies))) {
+        expect(c.name).not.toMatch(/\.\s+[A-Za-z]/);
+      }
+    });
+
+    it("never lists a founder's own startup as a prior company or a non-company like CMU/ICLR", () => {
+      const norm = (n: string) => {
+        const t = n.toLowerCase().split(/[^a-z0-9]+/).filter(Boolean);
+        while (t.length > 1 && ["ai", "inc", "technologies", "labs", "app"].includes(t[t.length - 1]!)) t.pop();
+        return t.join("");
+      };
+      for (const s of load()) {
+        for (const f of s.founders) {
+          const seen = new Set<string>();
+          for (const c of f.companies) {
+            expect(norm(c.name), `${f.name} lists own startup ${s.name}`).not.toBe(norm(s.name));
+            expect(["cmu", "iclr"]).not.toContain(c.name.toLowerCase());
+            expect(seen.has(c.name.toLowerCase())).toBe(false);
+            seen.add(c.name.toLowerCase());
+          }
+        }
+      }
+    });
+
+    it("has real city names: no 2-letter state codes and nothing outside India", () => {
+      for (const s of load()) {
+        expect(s.city).not.toMatch(/^[A-Z]{2}$/);
+        expect(s.city).not.toBe("Indianapolis");
+      }
+    });
+
+    it("keeps an http(s) source on every education and company entry", () => {
+      for (const f of load().flatMap((s) => s.founders)) {
+        for (const e of [...f.education, ...f.companies]) expect(e.source).toMatch(/^https?:\/\//);
+      }
+    });
+  });
 });

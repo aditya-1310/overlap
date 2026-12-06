@@ -1,6 +1,6 @@
-import type { Match, Overlap } from "../match/rank";
+import { listPhrase, type Match, type Overlap } from "../match/rank";
 import type { Profile } from "../types";
-import { validateDraft, type AllowedFacts } from "./validate";
+import { containsPhrase, validateDraft, type AllowedFacts } from "./validate";
 
 export interface Draft {
   subject: string;
@@ -69,8 +69,8 @@ function opener(o: Overlap | undefined, m: Match): string {
       return `You studied at ${o.them} and I'm from ${o.you}, so we share some background.`;
     case "sector":
       return product
-        ? `${s.name} is building ${product}, and ${o.you.toLowerCase()} is the space I want to work in.`
-        : `${s.name} works in ${o.you.toLowerCase()}, and that is the space I want to work in.`;
+        ? `${s.name} is building ${product}, and I want to work in ${o.you}.`
+        : `${s.name} works in ${o.you}, which is where I want to work.`;
     case "location":
       return product ? `${s.name} is building ${product} in ${s.city}, where I'm based too.` : `${s.name} is in ${s.city}, where I'm based too.`;
     default:
@@ -84,9 +84,8 @@ function aboutMe(p: Profile, m: Match): string {
   const skills = confirmedValues(p, "skill").slice(0, 3);
   const shared = new Set(m.overlaps.map((o) => o.you.toLowerCase()));
   const company = confirmedValues(p, "company").find((c) => !shared.has(c.toLowerCase()));
-  const list = (xs: string[]) => (xs.length < 2 ? xs.join("") : `${xs.slice(0, -1).join(", ")} and ${xs.at(-1)}`);
-  if (skills.length && company) return `I build with ${list(skills)}, and I've worked at ${company}.`;
-  if (skills.length) return `I build with ${list(skills)}.`;
+  if (skills.length && company) return `I build with ${listPhrase(skills)}, and I've worked at ${company}.`;
+  if (skills.length) return `I build with ${listPhrase(skills)}.`;
   if (company) return `I've worked at ${company}.`;
   return "I'm early in my career and looking for a team where I can ship real work.";
 }
@@ -127,18 +126,17 @@ export function receiptsFor(body: string, p: Profile, m: Match): SentenceReceipt
     .map((s) => s.trim())
     .filter(Boolean);
   return sentences.map((sentence) => {
-    const lower = sentence.toLowerCase();
     const receipts: Receipt[] = [];
     const push = (r: Receipt) => {
       if (!receipts.some((x) => x.source === r.source && x.label === r.label)) receipts.push(r);
     };
     for (const o of m.overlaps) {
-      if (lower.includes(o.them.toLowerCase())) push({ label: `${first(m.founder.name)}'s public profile`, source: o.source });
+      if (containsPhrase(sentence, o.them)) push({ label: `${first(m.founder.name)}'s public profile`, source: o.source });
     }
     for (const f of p.facts.filter((x) => x.confirmed)) {
-      if (lower.includes(f.value.toLowerCase())) push({ label: "Your CV", source: f.evidence });
+      if (containsPhrase(sentence, f.value)) push({ label: "Your CV", source: f.evidence });
     }
-    if (lower.includes(m.startup.name.toLowerCase()) && m.startup.sources[0]) {
+    if (containsPhrase(sentence, m.startup.name) && m.startup.sources[0]) {
       push({ label: `${m.startup.name} public page`, source: m.startup.sources[0] });
     }
     const unsupported = validateDraft(sentence, allowed)

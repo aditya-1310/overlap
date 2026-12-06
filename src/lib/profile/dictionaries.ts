@@ -74,7 +74,7 @@ const co = (canonical: string, ...aliases: string[]): DictEntry => ({
 const coCs = (canonical: string, ...aliases: string[]): DictEntry => ({ ...co(canonical, ...aliases), caseSensitive: true });
 
 export const COMPANIES: DictEntry[] = [
-  co("Zomato"), co("Swiggy"), co("Flipkart"), co("Amazon", "AWS"), co("Google", "Alphabet"), co("Microsoft"),
+  co("Zomato"), co("Swiggy"), co("Flipkart"), co("Amazon"), co("Google", "Alphabet"), co("Microsoft"),
   coCs("Meta", "Facebook"), coCs("Apple"), co("Uber"), coCs("Ola"), co("Ola Electric"), co("Razorpay"), co("Paytm"),
   co("PhonePe"), coCs("CRED"), co("Zerodha"), co("Groww"), co("Meesho"), co("Myntra"), co("Nykaa"), co("Freshworks"),
   co("Zoho"), co("InMobi"), co("Dunzo"), co("Unacademy"), co("BYJU'S", "BYJUS", "Byju's"), co("Vedantu"),

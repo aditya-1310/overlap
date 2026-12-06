@@ -67,3 +67,20 @@ describe("validateDraft", () => {
     expect(kinds("   ")).toEqual(["empty"]);
   });
 });
+
+describe("validateDraft: whole-word matching", () => {
+  it("flags an invented name even when it is part of an allowed word", () => {
+    const body = ok.replace("I work with React", "My friend Ash said I should write, and I work with React");
+    expect(validateDraft(body, allowed)).toContainEqual(expect.objectContaining({ kind: "unsupported-claim", token: "Ash" }));
+  });
+
+  it("flags an invented number even when its digits appear inside an allowed number", () => {
+    const withYear = { terms: [...allowed.terms, "Class of 2026"] };
+    const body = ok.replace("I work with React", "I shipped 20 apps with React");
+    expect(validateDraft(body, withYear)).toContainEqual(expect.objectContaining({ kind: "unsupported-claim", token: "20" }));
+  });
+
+  it("still accepts an allowed multi-word name", () => {
+    expect(validateDraft(ok, allowed)).toEqual([]);
+  });
+});

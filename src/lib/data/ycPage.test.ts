@@ -49,3 +49,11 @@ describe("parseYcCompanyPage", () => {
     expect(parseYcCompanyPage(html).founders.map((f) => f.name)).toEqual(["A B"]);
   });
 });
+
+describe("parseYcCompanyPage: entities", () => {
+  it("decodes hex and decimal character references in bios", () => {
+    const data = { props: { company: { founders: [{ full_name: "Prajwal", title: "CTO", founder_bio: "I&#x27;m a grad &#38; builder" }] } } };
+    const attr = JSON.stringify(data).replace(/&/g, "&amp;").replace(/"/g, "&quot;");
+    expect(parseYcCompanyPage(`<div data-page="${attr}"></div>`).founders[0]?.bio).toBe("I'm a grad & builder");
+  });
+});

@@ -101,4 +101,30 @@ describe("verifyFounderEmail", () => {
     const d = deps(["mx.example.net"], (emails) => Object.fromEntries(emails.map((e) => [e, "unknown"])));
     expect((await verifyFounderEmail("Prateek Sachan", "bolna.ai", d)).status).toBe("unknown");
   });
+
+  it("says unknown, never verified, when the random probe was inconclusive but a candidate was accepted", async () => {
+    const d = deps(["mx.example.net"], (emails) =>
+      Object.fromEntries(emails.map((e) => [e, e.startsWith("zz-") ? "unknown" : e === "prateek@bolna.ai" ? "accept" : "reject"])),
+    );
+    const r = await verifyFounderEmail("Prateek Sachan", "bolna.ai", d);
+    expect(r.status).toBe("unknown");
+    expect(r.confidence).toBeLessThan(0.3);
+  });
+
+  it("says unknown, not invalid, when the random probe was inconclusive and every candidate was rejected", async () => {
+    const d = deps(["mx.example.net"], (emails) => Object.fromEntries(emails.map((e) => [e, e.startsWith("zz-") ? "unknown" : "reject"])));
+    expect((await verifyFounderEmail("Prateek Sachan", "bolna.ai", d)).status).toBe("unknown");
+  });
+
+  it("says unknown, not invalid, when the random probe was rejected but some candidates were inconclusive", async () => {
+    const d = deps(["mx.example.net"], (emails) =>
+      Object.fromEntries(emails.map((e) => [e, e.startsWith("zz-") || e === "prateek@bolna.ai" ? (e.startsWith("zz-") ? "reject" : "unknown") : "reject"])),
+    );
+    expect((await verifyFounderEmail("Prateek Sachan", "bolna.ai", d)).status).toBe("unknown");
+  });
+
+  it("says invalid only when the random probe and every candidate were explicitly rejected", async () => {
+    const d = deps(["mx.example.net"], (emails) => Object.fromEntries(emails.map((e) => [e, "reject"])));
+    expect((await verifyFounderEmail("Prateek Sachan", "bolna.ai", d)).status).toBe("invalid");
+  });
 });

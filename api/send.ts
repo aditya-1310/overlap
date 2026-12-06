@@ -1,6 +1,6 @@
 import type { VercelRequest, VercelResponse } from "@vercel/node";
 import nodemailer from "nodemailer";
-import { handleSend, type MailTransport } from "../src/server/send";
+import { handleSend, type MailTransport } from "../src/server/send.js";
 
 const WINDOW_MS = 60_000;
 const MAX_PER_WINDOW = 10;
@@ -26,7 +26,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
   const smtpPass = process.env.SMTP_PASS?.trim();
   if (!smtpUser || !smtpPass) {
     res.status(503).json({
-      error: "Server SMTP credentials are not configured. Set SMTP_USER, SMTP_PASS and OWNER_EMAIL in .env, or open the draft in your mail client addressed to yourself.",
+      error: "Test copies are not set up on this server (SMTP_USER, SMTP_PASS and OWNER_EMAIL are missing). You can still open the draft in Gmail and send it yourself.",
       code: "SMTP_UNCONFIGURED",
     });
     return;

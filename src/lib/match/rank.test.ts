@@ -1,4 +1,4 @@
-import { rankFounders } from "./rank";
+import { bestPerStartup, rankFounders } from "./rank";
 import type { Fact, Founder, Profile, Startup } from "../types";
 
 const fact = (kind: Fact["kind"], value: string, confirmed = true): Fact => ({
@@ -129,5 +129,57 @@ describe("rankFounders", () => {
     const db = [startup("Beta", [founder("Same College", { education: [iitb] })])];
     const [m] = rankFounders(profile([fact("education", "IIT Bombay")]), db);
     expect(m?.overlaps[0]?.source).toBe("https://yc.example/a");
+  });
+});
+
+describe("rankFounders: sector matching and calibration", () => {
+  it("matches a sector only as a whole word", () => {
+    const db = [startup("Evently", [founder("E")], { oneLiner: "Event analytics for every team" })];
+    const [m] = rankFounders(profile([], { sectors: ["EV"] }), db);
+    expect(m?.overlaps.some((o) => o.kind === "sector")).toBe(false);
+  });
+
+  it("names each shared sector once and keeps acronyms readable", () => {
+    const db = [startup("Composio", [founder("K")], { tags: ["AI", "Developer Tools"] })];
+    const p = profile([fact("interest", "AI"), fact("interest", "Developer Tools")], { sectors: ["AI", "Developer Tools"] });
+    const reason = rankFounders(p, db)[0]!.reasons.find((r) => r.includes("which you listed"))!;
+    expect(reason).toBe("Composio works in AI and developer tools, which you listed");
+  });
+
+  it("never lowers an explicit sector hit when semantic scores are added", () => {
+    const db = [startup("Pay", [founder("P")], { industry: "Fintech" }), startup("Other", [founder("O")])];
+    const p = profile([], { sectors: ["fintech"] });
+    const keyword = rankFounders(p, db).find((m) => m.startup.name === "Pay")!.components.S;
+    const sem = new Map([["pay", 0.31], ["other", 0.42]]);
+    const withSem = rankFounders(p, db, { semantic: sem }).find((m) => m.startup.name === "Pay")!.components.S;
+    expect(withSem).toBeGreaterThanOrEqual(keyword);
+  });
+
+  it("spreads raw embedding similarities across the 0..1 range", () => {
+    const db = [startup("Low", [founder("L")]), startup("Mid", [founder("M")]), startup("High", [founder("H")])];
+    const sem = new Map([["low", 0.2], ["mid", 0.3], ["high", 0.4]]);
+    const S = Object.fromEntries(rankFounders(profile([]), db, { semantic: sem }).map((m) => [m.startup.name, m.components.S]));
+    expect(S.High).toBeCloseTo(1);
+    expect(S.Low).toBeCloseTo(0);
+    expect(S.Mid).toBeCloseTo(0.5);
+  });
+
+  it("gives no semantic credit or reason when every startup is a weak match", () => {
+    const db = [startup("Low", [founder("L")]), startup("Top", [founder("T")])];
+    const sem = new Map([["low", 0.05], ["top", 0.18]]);
+    const top = rankFounders(profile([]), db, { semantic: sem }).find((m) => m.startup.name === "Top")!;
+    expect(top.components.S).toBe(0);
+    expect(top.reasons.some((r) => r.includes("close to what you said"))).toBe(false);
+  });
+});
+
+describe("bestPerStartup", () => {
+  it("keeps only the top-ranked founder of each startup, in rank order", () => {
+    const db = [
+      startup("Beta", [founder("Ceo", { role: "CEO" }), founder("Cto", { role: "Co-founder & CTO" })]),
+      startup("Acme", [founder("Abe")]),
+    ];
+    const best = bestPerStartup(rankFounders(profile([]), db));
+    expect(best.map((m) => m.founder.name)).toEqual(["Cto", "Abe"]);
   });
 });

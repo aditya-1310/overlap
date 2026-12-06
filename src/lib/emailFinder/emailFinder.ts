@@ -72,6 +72,8 @@ export async function verifyFounderEmail(fullName: string, domain: string, deps:
   }
 
   if (results[random] === "accept") return { ...base, provider, best: candidates[0]!, status: "risky", confidence: 0.4 };
+  // Without an explicit "no" for a random address we cannot tell a real answer from a blocked probe.
+  if (results[random] !== "reject") return { ...base, provider, best: candidates[0]!, status: "unknown", confidence: 0.15 };
   const hit = candidates.find((c) => results[c] === "accept");
   if (hit) {
     const strict = provider === "Google Workspace" || provider === "Microsoft 365";

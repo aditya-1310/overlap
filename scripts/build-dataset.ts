@@ -8,6 +8,7 @@ import { randomBytes } from "node:crypto";
 import { domainOf, scoreRubric } from "../src/lib/data/rubric";
 import { candidateEmails, verifyFounderEmail } from "../src/lib/emailFinder/emailFinder";
 import { smtpProbe } from "../src/server/smtpProbe";
+import { cleanStartups } from "./clean-dataset";
 import type { CompanyEntry, EducationEntry, Founder, Startup } from "../src/lib/types";
 
 interface Enrichment {
@@ -125,7 +126,7 @@ for (const [idx, { startup, founder }] of samplePairs.entries()) {
 }
 
 await mkdir("src/data", { recursive: true });
-await writeFile("src/data/startups.json", JSON.stringify(all, null, 2));
+await writeFile("src/data/startups.json", JSON.stringify(cleanStartups(all), null, 2));
 await writeFile("data/verification-sample.csv", csvRows.join("\n") + "\n");
 
 const founders = all.flatMap((s) => s.founders);
