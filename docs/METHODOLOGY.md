@@ -1,5 +1,8 @@
 # Overlap: Methodology Document (Proofr Founding Full-Stack Internship)
 
+- **Live hosted tool**: [https://overlap-mauve-nine.vercel.app](https://overlap-mauve-nine.vercel.app)
+- **GitHub repository**: [https://github.com/aditya-1310/overlap](https://github.com/aditya-1310/overlap)
+
 ## Approach
 
 Cold outreach from candidates to startup founders fails for two predictable reasons. First, candidates blast generic templates to founders they share nothing with. Second, when candidates use AI tools to personalise at scale, models invent shared context, pad emails with clichés, and erode trust in the first sentence.
