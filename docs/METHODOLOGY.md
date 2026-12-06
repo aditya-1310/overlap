@@ -111,7 +111,7 @@ The ledger's badge reads "No unsupported names or numbers", not "verified", on p
 | In-browser embeddings | `@huggingface/transformers` running `Xenova/all-MiniLM-L6-v2` (`q8`) | Computes normalized sentence embeddings in the browser to score semantic fit between candidate skills and startup descriptions. |
 | Client PDF extraction | `pdfjs-dist` (Mozilla PDF.js) | Extracts line-preserving text from uploaded PDF CVs client-side after validating file size (`<=5 MB`) and `%PDF-` magic bytes. |
 | Design system | Hallmark (`Coral` theme, app-screen scope) | Generated the OKLCH colour and spacing tokens in `tokens.css`. |
-| AI coding workflow | Claude Code (agentic coding) with tests written alongside each module | Used to scaffold vertical slices, enrich founder citations from public web sources, and stress-test XSS, ReDoS, race conditions and SMTP state handling. A separate review pass then read the code against the brief and fixed what it found (employers invented from skills, substring false matches in the validator, a test send that counted as outreach, API routes that crashed on Vercel); each fix has a regression test. |
+| AI coding workflow | Agentic IDE and Claude Code, with tests written alongside each module | Used to scaffold vertical slices, enrich founder citations from public web sources, and stress-test XSS, ReDoS, race conditions and SMTP state handling. A separate review pass then read the code against the brief and fixed what it found (employers invented from skills, substring false matches in the validator, a test send that counted as outreach, API routes that crashed on Vercel); each fix has a regression test. |
 
 ## Tech stack and architecture
 
@@ -130,7 +130,7 @@ The ledger's badge reads "No unsupported names or numbers", not "verified", on p
 - **Hosting and serverless functions**: Vercel Hobby free tier ($0).
 - **Database and storage**: Static `startups.json` bundled with the app + browser IndexedDB ($0).
 - **LLM and embeddings**: Open-source WebLLM + Transformers.js executed on the client device ($0, zero API keys).
-- **Test email delivery**: Personal Gmail SMTP with an App Password ($0 within personal test limits).
+- **Test email delivery**: A Gmail compose link addressed to your own inbox ($0), plus optional Gmail SMTP with an App Password for server test copies ($0 within personal limits).
 
 ### Projected monthly cost at scale
 
