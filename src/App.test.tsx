@@ -99,6 +99,13 @@ describe("Overlap end-to-end UI flow (TDD)", () => {
     await user.clear(screen.getByLabelText(/your email/i));
     await user.type(screen.getByLabelText(/your email/i), "asha@example.com");
 
+    // Verify the custom PDF picker starts with "No file selected" and shows clear error on invalid PDF upload.
+    expect(screen.getByText(/no file selected/i)).toBeInTheDocument();
+    const pdfInput = screen.getByLabelText(/upload pdf cv/i);
+    const badFile = new File(["not-a-pdf"], "fake.pdf", { type: "application/pdf" });
+    await user.upload(pdfInput, badFile);
+    expect(await screen.findByText(/valid PDF header/i)).toBeInTheDocument();
+
     await user.type(
       screen.getByLabelText(/cv or background text/i),
       "B.Tech, IIT Bombay (2022-2026)\nSoftware Intern at Rubrik\nSkills: TypeScript, React, Rust",

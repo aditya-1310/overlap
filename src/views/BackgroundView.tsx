@@ -21,6 +21,14 @@ Interests: AI, Developer Tools, Fintech`;
 
 const FACT_KINDS: FactKind[] = ["education", "company", "skill", "interest"];
 
+function ChevronIcon() {
+  return (
+    <svg className="select-wrap__chevron" width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+      <path d="M4 6l4 4 4-4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  );
+}
+
 export function BackgroundView() {
   const { profile, saveProfile } = useApp();
   const navigate = useNavigate();
@@ -32,6 +40,7 @@ export function BackgroundView() {
   const [sectorsInput, setSectorsInput] = useState(profile?.sectors.join(", ") || "AI, Developer Tools, Fintech");
   const [ask, setAsk] = useState(profile?.ask ?? "");
   const [cvText, setCvText] = useState("");
+  const [fileName, setFileName] = useState<string | null>(null);
   const [facts, setFacts] = useState<Fact[]>(profile?.facts ?? []);
   const [pdfBusy, setPdfBusy] = useState(false);
   const [pdfStatus, setPdfStatus] = useState<string | null>(null);
@@ -43,6 +52,7 @@ export function BackgroundView() {
   async function handlePdfUpload(e: ChangeEvent<HTMLInputElement>) {
     const file = e.target.files?.[0];
     if (!file) return;
+    setFileName(file.name);
     setPdfBusy(true);
     setPdfStatus("Reading PDF locally in your browser…");
     setFormError(null);
@@ -78,6 +88,7 @@ export function BackgroundView() {
     setCity("Bengaluru");
     setRolesInput("Founding engineer, Full-stack engineer");
     setSectorsInput("AI, Developer Tools, Fintech");
+    setFileName("aarav-sharma-sample.pdf");
     setCvText(SAMPLE_CV);
     const extracted = extractFacts(SAMPLE_CV).map((f) => ({ ...f, confirmed: true }));
     setFacts(extracted);
@@ -148,7 +159,7 @@ export function BackgroundView() {
       <form className="split" onSubmit={handleSave} noValidate>
         <div className="stock">
           <h2>Profile and CV input</h2>
-          <div style={{ display: "grid", gap: "var(--space-sm)", marginTop: "var(--space-md)" }}>
+          <div className="form-stack">
             <div className="field">
               <label className="field__label" htmlFor="profile-name">
                 Your name <span className="field__req">(required)</span>
@@ -187,18 +198,23 @@ export function BackgroundView() {
             </div>
 
             <div className="field">
-              <label className="field__label" htmlFor="cv-pdf">
+              <span className="field__label" id="cv-pdf-label">
                 Upload PDF CV (parsed in browser, max 5 MB)
+              </span>
+              <label className="file-picker" htmlFor="cv-pdf">
+                <input
+                  id="cv-pdf"
+                  name="cvPdf"
+                  type="file"
+                  accept=".pdf,application/pdf"
+                  aria-labelledby="cv-pdf-label"
+                  disabled={pdfBusy}
+                  className="visually-hidden"
+                  onChange={handlePdfUpload}
+                />
+                <span className="file-picker__action">{pdfBusy ? "Reading PDF…" : "Choose PDF"}</span>
+                <span className="file-picker__name">{fileName ?? "No file selected"}</span>
               </label>
-              <input
-                id="cv-pdf"
-                name="cvPdf"
-                type="file"
-                accept=".pdf,application/pdf"
-                disabled={pdfBusy}
-                className="input"
-                onChange={handlePdfUpload}
-              />
             </div>
 
             <div className="field">
@@ -322,6 +338,7 @@ export function BackgroundView() {
                   <input
                     id={`fact-${f.id}`}
                     type="checkbox"
+                    className="checkbox"
                     checked={f.confirmed}
                     onChange={() => toggleFact(f.id)}
                     aria-label={`${f.value} (${f.kind})`}
@@ -344,25 +361,26 @@ export function BackgroundView() {
             <label className="field__label" htmlFor="manual-fact-value">
               Add a fact manually
             </label>
-            <div className="row-actions">
-              <select
-                aria-label="Fact category"
-                className="select"
-                style={{ width: "auto" }}
-                value={newKind}
-                onChange={(e) => setNewKind(e.target.value as FactKind)}
-              >
-                {FACT_KINDS.map((k) => (
-                  <option key={k} value={k}>
-                    {k}
-                  </option>
-                ))}
-              </select>
+            <div className="add-fact-row">
+              <div className="select-wrap">
+                <select
+                  aria-label="Fact category"
+                  className="select"
+                  value={newKind}
+                  onChange={(e) => setNewKind(e.target.value as FactKind)}
+                >
+                  {FACT_KINDS.map((k) => (
+                    <option key={k} value={k}>
+                      {k}
+                    </option>
+                  ))}
+                </select>
+                <ChevronIcon />
+              </div>
               <input
                 id="manual-fact-value"
                 type="text"
                 className="input"
-                style={{ flex: 1 }}
                 placeholder="IIIT Hyderabad"
                 value={newValue}
                 onChange={(e) => setNewValue(e.target.value)}

@@ -123,50 +123,65 @@ export function MatchesView() {
           <label className="field__label" htmlFor="filter-industry">
             Sector
           </label>
-          <select
-            id="filter-industry"
-            className="select"
-            value={industry}
-            onChange={(e) => updateParam("industry", e.target.value)}
-          >
-            <option value="all">All sectors</option>
-            {industries.map((ind) => (
-              <option key={ind} value={ind}>
-                {ind}
-              </option>
-            ))}
-          </select>
+          <div className="select-wrap">
+            <select
+              id="filter-industry"
+              className="select"
+              value={industry}
+              onChange={(e) => updateParam("industry", e.target.value)}
+            >
+              <option value="all">All sectors</option>
+              {industries.map((ind) => (
+                <option key={ind} value={ind}>
+                  {ind}
+                </option>
+              ))}
+            </select>
+            <svg className="select-wrap__chevron" width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="M4 6l4 4 4-4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
+          </div>
         </div>
 
         <div className="field">
           <label className="field__label" htmlFor="filter-stage">
             Stage
           </label>
-          <select
-            id="filter-stage"
-            className="select"
-            value={stage}
-            onChange={(e) => updateParam("stage", e.target.value)}
-          >
-            <option value="all">All stages</option>
-            <option value="early">Early stage</option>
-            <option value="growth">Growth stage</option>
-          </select>
+          <div className="select-wrap">
+            <select
+              id="filter-stage"
+              className="select"
+              value={stage}
+              onChange={(e) => updateParam("stage", e.target.value)}
+            >
+              <option value="all">All stages</option>
+              <option value="early">Early stage</option>
+              <option value="growth">Growth stage</option>
+            </select>
+            <svg className="select-wrap__chevron" width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="M4 6l4 4 4-4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
+          </div>
         </div>
 
         <div className="field">
           <label className="field__label" htmlFor="filter-hiring">
             Hiring status
           </label>
-          <select
-            id="filter-hiring"
-            className="select"
-            value={hiringOnly ? "1" : "0"}
-            onChange={(e) => updateParam("hiring", e.target.value)}
-          >
-            <option value="0">All startups</option>
-            <option value="1">Actively hiring</option>
-          </select>
+          <div className="select-wrap">
+            <select
+              id="filter-hiring"
+              className="select"
+              value={hiringOnly ? "1" : "0"}
+              onChange={(e) => updateParam("hiring", e.target.value)}
+            >
+              <option value="0">All startups</option>
+              <option value="1">Actively hiring</option>
+            </select>
+            <svg className="select-wrap__chevron" width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="M4 6l4 4 4-4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
+          </div>
         </div>
 
         <button

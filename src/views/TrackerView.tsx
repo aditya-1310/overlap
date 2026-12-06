@@ -206,12 +206,11 @@ export function TrackerView() {
                             ))}
                           </ul>
                         )}
-                        <div className="row-actions">
+                        <div className="note-row">
                           <input
                             type="text"
                             aria-label={`Add note for ${info?.founderName ?? c.founderId}`}
                             className="input"
-                            style={{ maxWidth: "220px" }}
                             placeholder="Spoke about backend role"
                             value={noteInputs[c.founderId] ?? ""}
                             onChange={(e) => setNoteInputs((prev) => ({ ...prev, [c.founderId]: e.target.value }))}
