@@ -1,0 +1,332 @@
+{
+  "bolna-ai--maitreya-wagh": {
+    "education": [
+      {
+        "institution": "IIT Delhi",
+        "source": "https://humantic.ai/public-profile/maitreya-wagh-03d3eda5529fe66a"
+      }
+    ],
+    "companies": [
+      {
+        "name": "Bain & Company",
+        "title": "Associate Consultant",
+        "source": "https://humantic.ai/public-profile/maitreya-wagh-03d3eda5529fe66a"
+      }
+    ]
+  },
+  "bolna-ai--prateek-sachan": {
+    "education": [
+      {
+        "institution": "IIT Delhi",
+        "degree": "B.Tech",
+        "source": "https://www.hindustantimes.com/trending/us/san-francisco-neighbours-complain-of-noise-as-iitian-founder-works-late-night-for-indian-customers-101764656294310.html"
+      }
+    ],
+    "companies": [
+      {
+        "name": "Zomato",
+        "source": "https://www.ycombinator.com/companies/bolna-ai"
+      },
+      {
+        "name": "Tata 1mg",
+        "source": "https://www.ycombinator.com/companies/bolna-ai"
+      },
+      {
+        "name": "BrowserStack",
+        "source": "https://www.ycombinator.com/companies/bolna-ai"
+      },
+      {
+        "name": "Atlassian",
+        "source": "https://www.ycombinator.com/companies/bolna-ai"
+      }
+    ]
+  },
+  "businessonbot--kirushanth-kumar": {
+    "education": [],
+    "companies": []
+  },
+  "coulomb-ai--khushboo-shrivastava": {
+    "education": [
+      {
+        "institution": "IIT Bombay",
+        "source": "https://www.ycombinator.com/companies/coulomb-ai/jobs/exGBsfr-senior-frontend-developer"
+      }
+    ],
+    "companies": [
+      {
+        "name": "General Motors",
+        "source": "https://asia.berlin/meet-febi-industry-4-0-delegates-to-berlin-from-2020/"
+      }
+    ]
+  },
+  "inferedge--omkar-ghaisas": {
+    "education": [
+      {
+        "institution": "Purdue University",
+        "degree": "Bachelor's",
+        "source": "https://inc42.com/person/omkar-ghaisas/"
+      }
+    ],
+    "companies": []
+  },
+  "lab0--onkar-borade": {
+    "education": [
+      {
+        "institution": "IIT Bombay",
+        "degree": "Computer Science",
+        "source": "https://www.ycombinator.com/companies/lab0"
+      }
+    ],
+    "companies": [
+      {
+        "name": "Oracle",
+        "title": "AI Developer",
+        "source": "https://foundertrace.com/founders/onkar-borade/"
+      }
+    ]
+  },
+  "lab0--sujay-srivastava": {
+    "education": [
+      {
+        "institution": "IIT Madras",
+        "source": "https://www.ycombinator.com/companies/lab0"
+      }
+    ],
+    "companies": [
+      {
+        "name": "Jio Platforms",
+        "title": "Quantum AI Researcher",
+        "source": "https://foundertrace.com/founders/sujay-srivastava/"
+      }
+    ]
+  },
+  "landeed--sanjay-mandava": {
+    "education": [
+      {
+        "institution": "International University of Monaco",
+        "source": "https://www.ycombinator.com/founders/sanjay-mandava"
+      }
+    ],
+    "companies": [
+      {
+        "name": "Knight Vinke",
+        "title": "Proprietary Trader / Investment Analyst",
+        "source": "https://www.ycombinator.com/companies/landeed"
+      },
+      {
+        "name": "GoLorry",
+        "title": "Founder",
+        "source": "https://www.ycombinator.com/companies/landeed"
+      }
+    ]
+  },
+  "landeed--j-richards": {
+    "education": [],
+    "companies": []
+  },
+  "optifye-ai--vivaan-baid": {
+    "education": [
+      {
+        "institution": "Duke University",
+        "degree": "Computer Science & Psychology",
+        "source": "https://www.ycombinator.com/companies/optifye-ai"
+      }
+    ],
+    "companies": []
+  },
+  "optifye-ai--kushal-mohta": {
+    "education": [
+      {
+        "institution": "Duke University",
+        "degree": "B.S.E. Electrical and Computer Engineering; B.S. Computer Science",
+        "source": "https://www.ycombinator.com/companies/optifye-ai"
+      }
+    ],
+    "companies": [
+      {
+        "name": "Refyne",
+        "source": "https://www.ycombinator.com/founders/kushal-mohta"
+      },
+      {
+        "name": "NeoSOFT",
+        "source": "https://www.ycombinator.com/founders/kushal-mohta"
+      }
+    ]
+  },
+  "rocketsdr--ayush-pateria": {
+    "education": [
+      {
+        "institution": "IIT Hyderabad",
+        "source": "https://www.ycombinator.com/founders/ayush-pateria"
+      }
+    ],
+    "companies": [
+      {
+        "name": "Microsoft",
+        "source": "https://www.ycombinator.com/founders/ayush-pateria"
+      },
+      {
+        "name": "Mercari",
+        "source": "https://www.ycombinator.com/founders/ayush-pateria"
+      },
+      {
+        "name": "Unacademy",
+        "source": "https://www.ycombinator.com/founders/ayush-pateria"
+      }
+    ]
+  },
+  "rocketsdr--keshav-chouksey": {
+    "education": [
+      {
+        "institution": "IIT Hyderabad",
+        "source": "https://me.sh/profile/keshav-chouksey"
+      }
+    ],
+    "companies": []
+  },
+  "surebright--manish-chauhan": {
+    "education": [
+      {
+        "institution": "INSEAD",
+        "degree": "MBA",
+        "source": "https://www.ycombinator.com/companies/surebright"
+      },
+      {
+        "institution": "University of Waterloo",
+        "degree": "MMath (CS)",
+        "source": "https://www.ycombinator.com/companies/surebright"
+      }
+    ],
+    "companies": [
+      {
+        "name": "Amazon",
+        "source": "https://www.ycombinator.com/companies/surebright"
+      },
+      {
+        "name": "ApplyBoard",
+        "source": "https://www.ycombinator.com/companies/surebright"
+      }
+    ]
+  },
+  "surebright--sanket-munjal": {
+    "education": [
+      {
+        "institution": "Guru Gobind Singh Indraprastha University",
+        "degree": "B.Tech Computer Science",
+        "source": "https://foundertrace.com/founders/sanket-munjal/"
+      }
+    ],
+    "companies": [
+      {
+        "name": "Policybazaar",
+        "title": "Engineering Lead",
+        "source": "https://www.ycombinator.com/companies/surebright"
+      },
+      {
+        "name": "Philips",
+        "source": "https://www.ycombinator.com/companies/surebright"
+      },
+      {
+        "name": "Samsung",
+        "source": "https://www.ycombinator.com/companies/surebright"
+      }
+    ]
+  },
+  "weekday--amit-singh": {
+    "education": [
+      {
+        "institution": "IIT Bombay",
+        "source": "https://www.ycombinator.com/founders/amitsy"
+      }
+    ],
+    "companies": [
+      {
+        "name": "Memer",
+        "title": "Co-founder & CEO",
+        "source": "https://www.ycombinator.com/companies/weekday"
+      },
+      {
+        "name": "Kae Capital",
+        "source": "https://www.ycombinator.com/founders/amitsy"
+      },
+      {
+        "name": "Times Internet",
+        "source": "https://www.ycombinator.com/founders/amitsy"
+      }
+    ]
+  },
+  "weekday--chetan-dalal": {
+    "education": [
+      {
+        "institution": "IIT Kanpur",
+        "degree": "B.Tech",
+        "source": "https://inc42.com/person/chetan-dalal-68b7b249/"
+      }
+    ],
+    "companies": [
+      {
+        "name": "Memer",
+        "title": "Founder",
+        "source": "https://www.ycombinator.com/companies/weekday"
+      },
+      {
+        "name": "Google",
+        "source": "https://www.ycombinator.com/companies/weekday"
+      },
+      {
+        "name": "Goldman Sachs",
+        "source": "https://www.ycombinator.com/companies/weekday"
+      },
+      {
+        "name": "Nexus Venture Partners",
+        "source": "https://www.ycombinator.com/companies/weekday"
+      }
+    ]
+  },
+  "weekday--anubhav-malik": {
+    "education": [
+      {
+        "institution": "Guru Gobind Singh Indraprastha University",
+        "degree": "B.Tech Information Technology",
+        "source": "https://dealroom.co/people/anubhav-malik/"
+      }
+    ],
+    "companies": [
+      {
+        "name": "Unacademy",
+        "source": "https://www.ycombinator.com/companies/weekday"
+      },
+      {
+        "name": "ShareChat",
+        "source": "https://www.ycombinator.com/companies/weekday"
+      },
+      {
+        "name": "Memer",
+        "source": "https://www.ycombinator.com/companies/weekday"
+      }
+    ]
+  },
+  "algotest--raghav-malik": {
+    "education": [
+      {
+        "institution": "University of Waterloo",
+        "degree": "Bachelor's in Mathematics",
+        "source": "https://www.ycombinator.com/companies/algotest"
+      },
+      {
+        "institution": "Columbia University",
+        "degree": "Master's in Financial Engineering",
+        "source": "https://www.ycombinator.com/companies/algotest"
+      }
+    ],
+    "companies": []
+  },
+  "apollo-3--tanmaay-k": {
+    "education": [],
+    "companies": []
+  },
+  "apollo-3--s-g": {
+    "education": [],
+    "companies": []
+  }
+}

@@ -1,0 +1,425 @@
+{
+  "infer--urvin-soneta": {
+    "education": [
+      {
+        "institution": "Plaksha University",
+        "source": "https://www.ycombinator.com/founders/570765-urvin-soneta"
+      },
+      {
+        "institution": "Ashoka University",
+        "source": "https://www.ycombinator.com/founders/570765-urvin-soneta"
+      }
+    ],
+    "companies": [
+      {
+        "name": "BCG",
+        "title": "Summer Associate",
+        "source": "https://www.ycombinator.com/founders/570765-urvin-soneta"
+      },
+      {
+        "name": "RBL Bank",
+        "source": "https://www.ycombinator.com/founders/570765-urvin-soneta"
+      }
+    ],
+    "location": "Bengaluru"
+  },
+  "infer--suneel-matham": {
+    "education": [
+      {
+        "institution": "IIT Madras",
+        "source": "https://www.ycombinator.com/companies/infer"
+      },
+      {
+        "institution": "Plaksha University",
+        "degree": "AI Fellowship",
+        "source": "https://www.ycombinator.com/companies/infer"
+      }
+    ],
+    "companies": [
+      {
+        "name": "Shiksha.com",
+        "title": "Product Manager",
+        "source": "https://foundertrace.com/companies/infer/"
+      },
+      {
+        "name": "Noodle.ai",
+        "source": "https://foundertrace.com/companies/infer/"
+      },
+      {
+        "name": "Caterpillar",
+        "title": "Intern",
+        "source": "https://foundertrace.com/companies/infer/"
+      }
+    ],
+    "location": "Bengaluru"
+  },
+  "infer--vaibhav-saxena": {
+    "education": [
+      {
+        "institution": "Birla Institute of Technology",
+        "degree": "Mechanical Engineering",
+        "source": "https://www.ycombinator.com/founders/425488-vaibhav-saxena"
+      },
+      {
+        "institution": "Purdue University",
+        "source": "https://www.ycombinator.com/founders/425488-vaibhav-saxena"
+      }
+    ],
+    "companies": [
+      {
+        "name": "Purdue University",
+        "title": "AI Researcher",
+        "source": "https://www.ycombinator.com/companies/infer"
+      }
+    ],
+    "location": "Bengaluru"
+  },
+  "inito--varun-av": {
+    "education": [
+      {
+        "institution": "IIT Madras",
+        "degree": "Dual Degree (B.Tech + M.Tech)",
+        "source": "https://firesideventures.com/blogs/founders/varun-av"
+      }
+    ],
+    "companies": [
+      {
+        "name": "Siemens",
+        "title": "Research Engineer",
+        "source": "https://foundertrace.com/founders/varun-av/"
+      }
+    ]
+  },
+  "inito--aayush-rai": {
+    "education": [
+      {
+        "institution": "IIT Roorkee",
+        "degree": "Dual Degree, Electronics and Communication Engineering",
+        "source": "https://watchout.iitr.ac.in/2020/05/inito"
+      }
+    ],
+    "companies": [
+      {
+        "name": "Siemens",
+        "title": "Research Engineer",
+        "source": "https://inc42.com/person/aayush-rai-b2034a9/"
+      }
+    ]
+  },
+  "morphle-labs--rohit-hiwale": {
+    "education": [
+      {
+        "institution": "IIT Kharagpur",
+        "degree": "Dual Degree, Computer Science",
+        "source": "https://me.sh/profile/rohit-hiwale"
+      }
+    ],
+    "companies": []
+  },
+  "clickpe--saurabh-gupta": {
+    "education": [
+      {
+        "institution": "IIT Kharagpur",
+        "degree": "Bachelor's",
+        "source": "https://foundertrace.com/founders/saurabh-gupta-clickpe/"
+      }
+    ],
+    "companies": [
+      {
+        "name": "FinBox",
+        "source": "https://www.ycombinator.com/companies/clickpe"
+      }
+    ]
+  },
+  "frontpage--avijit-sharma": {
+    "education": [
+      {
+        "institution": "IIT Delhi",
+        "degree": "B.Tech, Mechanical Engineering",
+        "source": "https://www.ycombinator.com/companies/frontpage"
+      }
+    ],
+    "companies": [
+      {
+        "name": "Hubzu",
+        "title": "Senior Product Manager",
+        "source": "https://inc42.com/person/avijitsharma/"
+      }
+    ],
+    "location": "Bengaluru"
+  },
+  "xpay--aniket-gupta": {
+    "education": [
+      {
+        "institution": "IIT Roorkee",
+        "degree": "B.Tech, Computer Science",
+        "source": "https://foundertrace.com/founders/aniket-gupta/"
+      }
+    ],
+    "companies": [
+      {
+        "name": "DisruptX Labs",
+        "title": "Founder",
+        "source": "https://www.ycombinator.com/companies/xpay"
+      },
+      {
+        "name": "ingig",
+        "title": "Founder",
+        "source": "https://www.ycombinator.com/companies/xpay"
+      }
+    ]
+  },
+  "xpay--rakshit-bansal": {
+    "education": [
+      {
+        "institution": "IIT Patna",
+        "degree": "B.Tech",
+        "source": "https://foundertrace.com/founders/rakshit-bansal/"
+      }
+    ],
+    "companies": [
+      {
+        "name": "Observe.AI",
+        "source": "https://www.ycombinator.com/companies/xpay"
+      },
+      {
+        "name": "Flipkart",
+        "source": "https://www.ycombinator.com/companies/xpay"
+      }
+    ]
+  },
+  "material-depot--manish-reddy": {
+    "education": [],
+    "companies": [
+      {
+        "name": "BCG",
+        "source": "https://www.ycombinator.com/companies/material-depot"
+      }
+    ]
+  },
+  "material-depot--sarthak-agrawal": {
+    "education": [
+      {
+        "institution": "IIT Bombay",
+        "degree": "Dual Degree, Metallurgical Engineering and Materials Science",
+        "source": "https://foundertrace.com/founders/sarthak-agrawal/"
+      }
+    ],
+    "companies": [
+      {
+        "name": "Flipspaces",
+        "title": "AVP",
+        "source": "https://foundertrace.com/founders/sarthak-agrawal/"
+      }
+    ]
+  },
+  "vahan--madhav-krishna": {
+    "education": [
+      {
+        "institution": "Netaji Subhas Institute of Technology (NSIT)",
+        "degree": "B.Tech",
+        "source": "https://indiaai.gov.in/people/madhav-krishna"
+      },
+      {
+        "institution": "Columbia University",
+        "degree": "M.S., Computer Science",
+        "source": "https://indiaai.gov.in/people/madhav-krishna"
+      }
+    ],
+    "companies": []
+  },
+  "wifi-dabba-inc--karam-lakshman": {
+    "education": [
+      {
+        "institution": "York University",
+        "degree": "Economics",
+        "source": "https://startupfestival2013.sched.com/2013-03-07/list/descriptions/venue/Sangeetha+Sabha+Auditorium/Purandara+Bhavana%2C+8th+Main+Road%2C+HAL+2nd+Stage%2C+Indiranagar"
+      }
+    ],
+    "companies": [
+      {
+        "name": "CIIE, IIM Ahmedabad",
+        "title": "Head, Internet & Mobile Fund",
+        "source": "https://en.dabba.com/about"
+      },
+      {
+        "name": "Mildly Classic",
+        "title": "Founder",
+        "source": "https://en.dabba.com/about"
+      }
+    ]
+  },
+  "wifi-dabba-inc--shubhendu-sharma": {
+    "education": [],
+    "companies": [
+      {
+        "name": "Tech Mahindra (Mahindra British Telecom)",
+        "source": "https://en.dabba.com/about"
+      },
+      {
+        "name": "CIIE, IIM Ahmedabad",
+        "title": "Program Evangelist",
+        "source": "https://en.dabba.com/about"
+      }
+    ]
+  },
+  "gosats--mohammed-roshan": {
+    "education": [
+      {
+        "institution": "Sri Siddhartha Institute of Technology",
+        "degree": "B.E., Electronics and Communication",
+        "source": "https://happyllama.analyticsindiamag.com/speaker/roshan-aslam/"
+      }
+    ],
+    "companies": [
+      {
+        "name": "Unocoin",
+        "title": "Chief Scientist",
+        "source": "https://happyllama.analyticsindiamag.com/speaker/roshan-aslam/"
+      },
+      {
+        "name": "ThroughBit",
+        "title": "CTO",
+        "source": "https://happyllama.analyticsindiamag.com/speaker/roshan-aslam/"
+      }
+    ]
+  },
+  "gosats--roshni-aslam": {
+    "education": [
+      {
+        "institution": "University of Strathclyde",
+        "degree": "M.Sc. Finance",
+        "source": "https://theglitz.media/theglitz-super-woman-roshni-aslam-co-founder-of-gosats/"
+      }
+    ],
+    "companies": [
+      {
+        "name": "Alphabit",
+        "title": "Investment Analyst",
+        "source": "https://theglitz.media/theglitz-super-woman-roshni-aslam-co-founder-of-gosats/"
+      },
+      {
+        "name": "ONEX AE",
+        "title": "Senior Research Analyst",
+        "source": "https://theglitz.media/theglitz-super-woman-roshni-aslam-co-founder-of-gosats/"
+      }
+    ]
+  },
+  "clueso--akash-anand": {
+    "education": [
+      {
+        "institution": "IIT Madras",
+        "degree": "Dual Degree (B.Tech + M.Tech), Engineering Design",
+        "source": "https://me.sh/profile/akash-anand"
+      }
+    ],
+    "companies": []
+  },
+  "compup--anurag-dixit": {
+    "education": [
+      {
+        "institution": "IIT Kanpur",
+        "source": "https://www.compup.io/about-us"
+      }
+    ],
+    "companies": [
+      {
+        "name": "Redseer Strategy Consultants",
+        "title": "Business Analyst",
+        "source": "https://foundertrace.com/companies/compup/"
+      },
+      {
+        "name": "Reliance Industries",
+        "source": "https://foundertrace.com/founders/anurag-dixit/"
+      }
+    ]
+  },
+  "compup--anshul-mishra": {
+    "education": [
+      {
+        "institution": "IIT Kanpur",
+        "source": "https://www.compup.io/about-us"
+      }
+    ],
+    "companies": [
+      {
+        "name": "Capital One",
+        "source": "https://www.ycombinator.com/founders/861181-anshul-mishra"
+      },
+      {
+        "name": "Furnome",
+        "source": "https://www.ycombinator.com/founders/861181-anshul-mishra"
+      }
+    ]
+  },
+  "fieldproxy--swaroop-vijayakumar": {
+    "education": [
+      {
+        "institution": "IIM Kozhikode",
+        "degree": "PGDM",
+        "source": "https://www.ycombinator.com/companies/fieldproxy"
+      },
+      {
+        "institution": "Anna University",
+        "source": "https://www.ycombinator.com/founders/494169-swaroop-vijayakumar"
+      }
+    ],
+    "companies": [
+      {
+        "name": "Stayzilla",
+        "source": "https://foundertrace.com/founders/swaroop-vijayakumar/"
+      },
+      {
+        "name": "Cartesian Consulting",
+        "source": "https://foundertrace.com/founders/swaroop-vijayakumar/"
+      },
+      {
+        "name": "Innoz",
+        "source": "https://foundertrace.com/founders/swaroop-vijayakumar/"
+      },
+      {
+        "name": "Codemycompany",
+        "title": "Co-founder",
+        "source": "https://www.indianstartuptimes.com/startup-deep-dive/fieldproxy-deep-dive/"
+      }
+    ]
+  },
+  "fieldproxy--balakrishna-balasubramanian": {
+    "education": [
+      {
+        "institution": "BITS Pilani",
+        "degree": "B.E.",
+        "source": "https://www.indianstartuptimes.com/startup-deep-dive/fieldproxy-deep-dive/"
+      }
+    ],
+    "companies": [
+      {
+        "name": "Codemycompany",
+        "title": "Co-founder",
+        "source": "https://www.indianstartuptimes.com/startup-deep-dive/fieldproxy-deep-dive/"
+      }
+    ]
+  },
+  "floworks--sarthak-shrivastava": {
+    "education": [
+      {
+        "institution": "Birla Institute of Technology",
+        "source": "https://foundertrace.com/founders/sarthak-shrivastava/"
+      }
+    ],
+    "companies": [
+      {
+        "name": "BlackBuck",
+        "source": "https://foundertrace.com/founders/sarthak-shrivastava/"
+      },
+      {
+        "name": "Zoomtail",
+        "source": "https://foundertrace.com/founders/sarthak-shrivastava/"
+      },
+      {
+        "name": "Omnirio",
+        "source": "https://nocap.blog/founder/sarthak-shrivastava/"
+      }
+    ]
+  }
+}

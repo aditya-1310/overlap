@@ -1,0 +1,578 @@
+[
+  {
+    "id": "sarvam-ai",
+    "name": "Sarvam AI",
+    "website": "https://www.sarvam.ai",
+    "domain": "sarvam.ai",
+    "oneLiner": "Full-stack sovereign generative AI models and voice agents for Indian languages",
+    "description": "Sarvam AI builds sovereign foundational models, speech models, and enterprise voice agents tailored for Indian languages and digital public infrastructure.",
+    "industry": "B2B",
+    "subindustry": "B2B -> AI & Foundation Models",
+    "tags": ["AI", "Generative AI", "Developer Tools"],
+    "stage": "early",
+    "city": "Bengaluru",
+    "teamSize": 75,
+    "hiring": true,
+    "batch": null,
+    "sources": ["https://en.wikipedia.org/wiki/Sarvam_AI", "https://www.sarvam.ai"],
+    "founders": [
+      {
+        "id": "sarvam-ai--vivek-raghavan",
+        "name": "Vivek Raghavan",
+        "role": "Co-founder",
+        "bio": "Technologist who contributed to Aadhaar (UIDAI), EkStep Foundation, and Khosla Labs before co-founding Sarvam AI.",
+        "education": [
+          { "institution": "IIT Delhi", "source": "https://en.wikipedia.org/wiki/Sarvam_AI" },
+          { "institution": "Carnegie Mellon University", "degree": "PhD", "source": "https://en.wikipedia.org/wiki/Sarvam_AI" }
+        ],
+        "companies": [
+          { "name": "UIDAI", "source": "https://en.wikipedia.org/wiki/Sarvam_AI" },
+          { "name": "EkStep Foundation", "source": "https://en.wikipedia.org/wiki/Sarvam_AI" }
+        ],
+        "links": {},
+        "sources": ["https://en.wikipedia.org/wiki/Sarvam_AI"]
+      },
+      {
+        "id": "sarvam-ai--pratyush-kumar",
+        "name": "Pratyush Kumar",
+        "role": "Co-founder",
+        "bio": "Co-founder of AI4Bharat at IIT Madras and former researcher at Microsoft Research and IBM Research.",
+        "education": [
+          { "institution": "IIT Bombay", "degree": "B.Tech", "source": "https://cypher.analyticsindiamag.com/speakers/pratyush-kumar" },
+          { "institution": "ETH Zurich", "degree": "PhD", "source": "https://cypher.analyticsindiamag.com/speakers/pratyush-kumar" }
+        ],
+        "companies": [
+          { "name": "Microsoft", "title": "Researcher", "source": "https://cypher.analyticsindiamag.com/speakers/pratyush-kumar" },
+          { "name": "IBM", "title": "Researcher", "source": "https://cypher.analyticsindiamag.com/speakers/pratyush-kumar" },
+          { "name": "AI4Bharat", "title": "Co-founder", "source": "https://cypher.analyticsindiamag.com/speakers/pratyush-kumar" }
+        ],
+        "links": {},
+        "sources": ["https://cypher.analyticsindiamag.com/speakers/pratyush-kumar"]
+      }
+    ]
+  },
+  {
+    "id": "composio",
+    "name": "Composio",
+    "website": "https://composio.dev",
+    "domain": "composio.dev",
+    "oneLiner": "Tool-integration and authentication layer for AI agents and LLMs",
+    "description": "Composio connects AI agents and LLMs to external tools like GitHub, Slack, Gmail, and Linear with managed authentication and execution primitives.",
+    "industry": "B2B",
+    "subindustry": "B2B -> Developer Tools",
+    "tags": ["AI", "Developer Tools", "SaaS"],
+    "stage": "early",
+    "city": "Bengaluru",
+    "teamSize": 45,
+    "hiring": true,
+    "batch": null,
+    "sources": [
+      "https://www.forbesindia.com/article/ai-special-2025/soham-ganatra-and-karan-vaidyas-composio-enabling-ai-systems-to-talk-to-each-other-and-the-real-world/96246/1",
+      "https://composio.dev"
+    ],
+    "founders": [
+      {
+        "id": "composio--soham-ganatra",
+        "name": "Soham Ganatra",
+        "role": "Co-founder & CEO",
+        "bio": "IIT Bombay CSE graduate building developer infrastructure for agentic AI.",
+        "education": [
+          {
+            "institution": "IIT Bombay",
+            "degree": "B.Tech CSE",
+            "source": "https://www.forbesindia.com/article/ai-special-2025/soham-ganatra-and-karan-vaidyas-composio-enabling-ai-systems-to-talk-to-each-other-and-the-real-world/96246/1"
+          }
+        ],
+        "companies": [
+          {
+            "name": "Rubrik",
+            "source": "https://www.forbesindia.com/article/ai-special-2025/soham-ganatra-and-karan-vaidyas-composio-enabling-ai-systems-to-talk-to-each-other-and-the-real-world/96246/1"
+          }
+        ],
+        "links": {},
+        "sources": [
+          "https://www.forbesindia.com/article/ai-special-2025/soham-ganatra-and-karan-vaidyas-composio-enabling-ai-systems-to-talk-to-each-other-and-the-real-world/96246/1"
+        ]
+      },
+      {
+        "id": "composio--karan-vaidya",
+        "name": "Karan Vaidya",
+        "role": "Co-founder & CTO",
+        "bio": "IIT Bombay CSE graduate leading engineering on Composio's agent execution layer.",
+        "education": [
+          {
+            "institution": "IIT Bombay",
+            "degree": "B.Tech CSE",
+            "source": "https://www.forbesindia.com/article/ai-special-2025/soham-ganatra-and-karan-vaidyas-composio-enabling-ai-systems-to-talk-to-each-other-and-the-real-world/96246/1"
+          }
+        ],
+        "companies": [
+          {
+            "name": "Google",
+            "source": "https://www.forbesindia.com/article/ai-special-2025/soham-ganatra-and-karan-vaidyas-composio-enabling-ai-systems-to-talk-to-each-other-and-the-real-world/96246/1"
+          }
+        ],
+        "links": {},
+        "sources": [
+          "https://www.forbesindia.com/article/ai-special-2025/soham-ganatra-and-karan-vaidyas-composio-enabling-ai-systems-to-talk-to-each-other-and-the-real-world/96246/1"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "sprinto",
+    "name": "Sprinto",
+    "website": "https://sprinto.com",
+    "domain": "sprinto.com",
+    "oneLiner": "Security compliance automation platform for SOC 2, ISO 27001, GDPR and HIPAA",
+    "description": "Sprinto helps cloud SaaS companies automate continuous security monitoring and compliance audits across SOC 2, ISO 27001, GDPR, and HIPAA.",
+    "industry": "B2B",
+    "subindustry": "B2B -> Security & Compliance",
+    "tags": ["SaaS", "Security"],
+    "stage": "growth",
+    "city": "Bengaluru",
+    "teamSize": 220,
+    "hiring": true,
+    "batch": null,
+    "sources": ["https://inc42.com/person/girishredekar/", "https://sprinto.com"],
+    "founders": [
+      {
+        "id": "sprinto--girish-redekar",
+        "name": "Girish Redekar",
+        "role": "Co-founder & CEO",
+        "bio": "IIT Madras alumnus who previously co-founded and bootstrapped Recruiterbox before building Sprinto.",
+        "education": [{ "institution": "IIT Madras", "source": "https://inc42.com/person/girishredekar/" }],
+        "companies": [{ "name": "Recruiterbox", "title": "Co-founder", "source": "https://inc42.com/person/girishredekar/" }],
+        "links": {},
+        "sources": ["https://inc42.com/person/girishredekar/"]
+      },
+      {
+        "id": "sprinto--raghuveer-kancherla",
+        "name": "Raghuveer Kancherla",
+        "role": "Co-founder & COO",
+        "bio": "IIT Madras alumnus and co-founder of Recruiterbox and Sprinto.",
+        "education": [{ "institution": "IIT Madras", "source": "https://inc42.com/person/girishredekar/" }],
+        "companies": [{ "name": "Recruiterbox", "title": "Co-founder", "source": "https://inc42.com/person/girishredekar/" }],
+        "links": {},
+        "sources": ["https://inc42.com/person/girishredekar/"]
+      }
+    ]
+  },
+  {
+    "id": "atlan",
+    "name": "Atlan",
+    "website": "https://atlan.com",
+    "domain": "atlan.com",
+    "oneLiner": "Active metadata and data collaboration workspace for data and AI teams",
+    "description": "Atlan acts as the collaborative metadata and context layer across modern data stacks, grown out of the founders' data-for-good venture SocialCops.",
+    "industry": "B2B",
+    "subindustry": "B2B -> Data Infrastructure",
+    "tags": ["AI", "SaaS", "Developer Tools"],
+    "stage": "growth",
+    "city": "Delhi",
+    "teamSize": 250,
+    "hiring": true,
+    "batch": null,
+    "sources": ["https://www.ntu.edu.sg/alumni/alumni-stories-news/detail/ntu-bus-ride-led-to-global-data-company", "https://atlan.com"],
+    "founders": [
+      {
+        "id": "atlan--prukalpa-sankar",
+        "name": "Prukalpa Sankar",
+        "role": "Co-founder",
+        "bio": "Co-founded SocialCops in college before launching Atlan.",
+        "education": [
+          {
+            "institution": "Nanyang Technological University",
+            "source": "https://www.ntu.edu.sg/alumni/alumni-stories-news/detail/ntu-bus-ride-led-to-global-data-company"
+          }
+        ],
+        "companies": [
+          {
+            "name": "SocialCops",
+            "title": "Co-founder",
+            "source": "https://www.ntu.edu.sg/alumni/alumni-stories-news/detail/ntu-bus-ride-led-to-global-data-company"
+          }
+        ],
+        "links": {},
+        "sources": ["https://www.ntu.edu.sg/alumni/alumni-stories-news/detail/ntu-bus-ride-led-to-global-data-company"]
+      },
+      {
+        "id": "atlan--varun-banka",
+        "name": "Varun Banka",
+        "role": "Co-founder",
+        "bio": "Computer engineering graduate who co-founded SocialCops and Atlan.",
+        "education": [
+          {
+            "institution": "Nanyang Technological University",
+            "source": "https://www.ntu.edu.sg/alumni/alumni-stories-news/detail/ntu-bus-ride-led-to-global-data-company"
+          }
+        ],
+        "companies": [
+          {
+            "name": "SocialCops",
+            "title": "Co-founder",
+            "source": "https://www.ntu.edu.sg/alumni/alumni-stories-news/detail/ntu-bus-ride-led-to-global-data-company"
+          }
+        ],
+        "links": {},
+        "sources": ["https://www.ntu.edu.sg/alumni/alumni-stories-news/detail/ntu-bus-ride-led-to-global-data-company"]
+      }
+    ]
+  },
+  {
+    "id": "ultrahuman",
+    "name": "Ultrahuman",
+    "website": "https://www.ultrahuman.com",
+    "domain": "ultrahuman.com",
+    "oneLiner": "Metabolic health and wearable hardware-software platform (Ring AIR and M1 CGM)",
+    "description": "Ultrahuman builds smart rings, continuous glucose monitoring software, and preventive health diagnostics out of Bengaluru.",
+    "industry": "Consumer",
+    "subindustry": "Consumer -> Wearables & Health",
+    "tags": ["Hardware", "Health"],
+    "stage": "growth",
+    "city": "Bengaluru",
+    "teamSize": 180,
+    "hiring": true,
+    "batch": null,
+    "sources": ["https://blume.vc/commentaries/the-lord-of-the-rings-the-quest-for-ultimate-well-being", "https://www.ultrahuman.com"],
+    "founders": [
+      {
+        "id": "ultrahuman--mohit-kumar",
+        "name": "Mohit Kumar",
+        "role": "Co-founder & CEO",
+        "bio": "Previously co-founded Runnr (acquired by Zomato) and led delivery operations at Zomato.",
+        "education": [],
+        "companies": [
+          { "name": "Zomato", "source": "https://blume.vc/commentaries/the-lord-of-the-rings-the-quest-for-ultimate-well-being" },
+          { "name": "Runnr", "title": "Co-founder", "source": "https://blume.vc/commentaries/the-lord-of-the-rings-the-quest-for-ultimate-well-being" }
+        ],
+        "links": {},
+        "sources": ["https://blume.vc/commentaries/the-lord-of-the-rings-the-quest-for-ultimate-well-being"]
+      },
+      {
+        "id": "ultrahuman--vatsal-singhal",
+        "name": "Vatsal Singhal",
+        "role": "Co-founder & CTO",
+        "bio": "Co-founded Runnr before joining Zomato post-acquisition and later co-founding Ultrahuman.",
+        "education": [],
+        "companies": [
+          { "name": "Zomato", "source": "https://blume.vc/commentaries/the-lord-of-the-rings-the-quest-for-ultimate-well-being" },
+          { "name": "Runnr", "title": "Co-founder", "source": "https://blume.vc/commentaries/the-lord-of-the-rings-the-quest-for-ultimate-well-being" }
+        ],
+        "links": {},
+        "sources": ["https://blume.vc/commentaries/the-lord-of-the-rings-the-quest-for-ultimate-well-being"]
+      }
+    ]
+  },
+  {
+    "id": "smallcase",
+    "name": "Smallcase",
+    "website": "https://www.smallcase.com",
+    "domain": "smallcase.com",
+    "oneLiner": "Thematic stock and ETF portfolio investing infrastructure integrated with Indian brokers",
+    "description": "Smallcase builds portfolio investing products and wealth-management APIs integrated across major Indian retail brokerages.",
+    "industry": "Fintech",
+    "subindustry": "Fintech -> Wealth & Investing",
+    "tags": ["Fintech", "API"],
+    "stage": "growth",
+    "city": "Bengaluru",
+    "teamSize": 280,
+    "hiring": true,
+    "batch": null,
+    "sources": ["https://www.forbesindia.com/article/30-under-30-2019/smallcase-the-theme-of-things/52435/1", "https://www.smallcase.com"],
+    "founders": [
+      {
+        "id": "smallcase--vasanth-kamath",
+        "name": "Vasanth Kamath",
+        "role": "Co-founder & CEO",
+        "bio": "IIT Kharagpur economics graduate who worked at Tracxn before co-founding Smallcase.",
+        "education": [{ "institution": "IIT Kharagpur", "source": "https://www.forbesindia.com/article/30-under-30-2019/smallcase-the-theme-of-things/52435/1" }],
+        "companies": [{ "name": "Tracxn", "source": "https://www.forbesindia.com/article/30-under-30-2019/smallcase-the-theme-of-things/52435/1" }],
+        "links": {},
+        "sources": ["https://www.forbesindia.com/article/30-under-30-2019/smallcase-the-theme-of-things/52435/1"]
+      },
+      {
+        "id": "smallcase--rohan-gupta",
+        "name": "Rohan Gupta",
+        "role": "Co-founder & CTO",
+        "bio": "IIT Kharagpur computer science alumnus who built trading systems at Goldman Sachs.",
+        "education": [{ "institution": "IIT Kharagpur", "source": "https://www.forbesindia.com/article/30-under-30-2019/smallcase-the-theme-of-things/52435/1" }],
+        "companies": [{ "name": "Goldman Sachs", "source": "https://www.forbesindia.com/article/30-under-30-2019/smallcase-the-theme-of-things/52435/1" }],
+        "links": {},
+        "sources": ["https://www.forbesindia.com/article/30-under-30-2019/smallcase-the-theme-of-things/52435/1"]
+      },
+      {
+        "id": "smallcase--anugrah-shrivastava",
+        "name": "Anugrah Shrivastava",
+        "role": "Co-founder",
+        "bio": "IIT Kharagpur alumnus who structured investment products at Nomura before Smallcase.",
+        "education": [{ "institution": "IIT Kharagpur", "source": "https://www.forbesindia.com/article/30-under-30-2019/smallcase-the-theme-of-things/52435/1" }],
+        "companies": [{ "name": "Nomura", "source": "https://www.forbesindia.com/article/30-under-30-2019/smallcase-the-theme-of-things/52435/1" }],
+        "links": {},
+        "sources": ["https://www.forbesindia.com/article/30-under-30-2019/smallcase-the-theme-of-things/52435/1"]
+      }
+    ]
+  },
+  {
+    "id": "pixxel",
+    "name": "Pixxel",
+    "website": "https://www.pixxel.space",
+    "domain": "pixxel.space",
+    "oneLiner": "Hyperspectral earth-imaging satellite constellation and geospatial analytics",
+    "description": "Pixxel designs, builds, and operates hyperspectral earth-observation satellites and analytics software for agriculture, climate, and energy monitoring.",
+    "industry": "Industrials",
+    "subindustry": "Industrials -> Space & Geospatial",
+    "tags": ["AI", "Deep Tech"],
+    "stage": "growth",
+    "city": "Bengaluru",
+    "teamSize": 190,
+    "hiring": true,
+    "batch": null,
+    "sources": ["https://en.wikipedia.org/wiki/Pixxel", "https://www.pixxel.space"],
+    "founders": [
+      {
+        "id": "pixxel--awais-ahmed",
+        "name": "Awais Ahmed",
+        "role": "Co-founder & CEO",
+        "bio": "Started Pixxel directly out of BITS Pilani after working on student satellite projects.",
+        "education": [{ "institution": "BITS Pilani", "source": "https://en.wikipedia.org/wiki/Pixxel" }],
+        "companies": [],
+        "links": {},
+        "sources": ["https://en.wikipedia.org/wiki/Pixxel"]
+      },
+      {
+        "id": "pixxel--kshitij-khandelwal",
+        "name": "Kshitij Khandelwal",
+        "role": "Co-founder & CTO",
+        "bio": "BITS Pilani graduate leading satellite systems and engineering at Pixxel.",
+        "education": [{ "institution": "BITS Pilani", "source": "https://en.wikipedia.org/wiki/Pixxel" }],
+        "companies": [],
+        "links": {},
+        "sources": ["https://en.wikipedia.org/wiki/Pixxel"]
+      }
+    ]
+  },
+  {
+    "id": "rocketlane",
+    "name": "Rocketlane",
+    "website": "https://www.rocketlane.com",
+    "domain": "rocketlane.com",
+    "oneLiner": "Customer onboarding and professional services automation SaaS",
+    "description": "Rocketlane unifies project tracking, document collaboration, resource planning, and PSA workflows for B2B onboarding teams.",
+    "industry": "B2B",
+    "subindustry": "B2B -> SaaS",
+    "tags": ["SaaS", "AI"],
+    "stage": "growth",
+    "city": "Chennai",
+    "teamSize": 170,
+    "hiring": true,
+    "batch": null,
+    "sources": [
+      "https://timesofindia.indiatimes.com/business/india-business/rocketlane-powering-business-projects/articleshow/98434288.cms",
+      "https://www.rocketlane.com"
+    ],
+    "founders": [
+      {
+        "id": "rocketlane--srikrishnan-ganesan",
+        "name": "Srikrishnan Ganesan",
+        "role": "Co-founder & CEO",
+        "bio": "Co-founded Konotor (acquired by Freshworks, where it became Freshchat) before starting Rocketlane.",
+        "education": [
+          {
+            "institution": "Anna University",
+            "source": "https://timesofindia.indiatimes.com/business/india-business/rocketlane-powering-business-projects/articleshow/98434288.cms"
+          },
+          {
+            "institution": "IIM Bangalore",
+            "source": "https://timesofindia.indiatimes.com/business/india-business/rocketlane-powering-business-projects/articleshow/98434288.cms"
+          }
+        ],
+        "companies": [
+          {
+            "name": "Freshworks",
+            "source": "https://timesofindia.indiatimes.com/business/india-business/rocketlane-powering-business-projects/articleshow/98434288.cms"
+          }
+        ],
+        "links": {},
+        "sources": [
+          "https://timesofindia.indiatimes.com/business/india-business/rocketlane-powering-business-projects/articleshow/98434288.cms"
+        ]
+      },
+      {
+        "id": "rocketlane--vignesh-girishankar",
+        "name": "Vignesh Girishankar",
+        "role": "Co-founder & CPO",
+        "bio": "Co-founded Konotor and led product at Freshworks before co-founding Rocketlane.",
+        "education": [
+          {
+            "institution": "Anna University",
+            "source": "https://timesofindia.indiatimes.com/business/india-business/rocketlane-powering-business-projects/articleshow/98434288.cms"
+          }
+        ],
+        "companies": [
+          {
+            "name": "Freshworks",
+            "source": "https://timesofindia.indiatimes.com/business/india-business/rocketlane-powering-business-projects/articleshow/98434288.cms"
+          }
+        ],
+        "links": {},
+        "sources": [
+          "https://timesofindia.indiatimes.com/business/india-business/rocketlane-powering-business-projects/articleshow/98434288.cms"
+        ]
+      },
+      {
+        "id": "rocketlane--deepak-bala",
+        "name": "Deepak Bala",
+        "role": "Co-founder & CTO",
+        "bio": "Co-founded Konotor and scaled engineering at Freshworks before co-founding Rocketlane.",
+        "education": [],
+        "companies": [
+          {
+            "name": "Freshworks",
+            "source": "https://timesofindia.indiatimes.com/business/india-business/rocketlane-powering-business-projects/articleshow/98434288.cms"
+          }
+        ],
+        "links": {},
+        "sources": [
+          "https://timesofindia.indiatimes.com/business/india-business/rocketlane-powering-business-projects/articleshow/98434288.cms"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "superops",
+    "name": "SuperOps",
+    "website": "https://superops.com",
+    "domain": "superops.com",
+    "oneLiner": "Unified AI-powered PSA and RMM platform for IT teams and managed service providers",
+    "description": "SuperOps brings service desk automation, endpoint monitoring, and IT documentation into one platform built in Chennai.",
+    "industry": "B2B",
+    "subindustry": "B2B -> IT Operations SaaS",
+    "tags": ["AI", "SaaS"],
+    "stage": "growth",
+    "city": "Chennai",
+    "teamSize": 160,
+    "hiring": true,
+    "batch": null,
+    "sources": ["https://inc42.com/person/arvind-parthiban/", "https://superops.com"],
+    "founders": [
+      {
+        "id": "superops--arvind-parthiban",
+        "name": "Arvind Parthiban",
+        "role": "Co-founder & CEO",
+        "bio": "Spent a decade at Zoho and co-founded Zarget (acquired by Freshworks) before starting SuperOps.",
+        "education": [{ "institution": "Anna University", "source": "https://inc42.com/person/arvind-parthiban/" }],
+        "companies": [
+          { "name": "Zoho", "source": "https://inc42.com/person/arvind-parthiban/" },
+          { "name": "Freshworks", "source": "https://inc42.com/person/arvind-parthiban/" }
+        ],
+        "links": {},
+        "sources": ["https://inc42.com/person/arvind-parthiban/"]
+      },
+      {
+        "id": "superops--jayakumar-karumbasalam",
+        "name": "Jayakumar Karumbasalam",
+        "role": "Co-founder & CTO",
+        "bio": "Built core enterprise software at Zoho and Freshworks before co-founding SuperOps.",
+        "education": [],
+        "companies": [
+          { "name": "Zoho", "source": "https://superops.com" },
+          { "name": "Freshworks", "source": "https://superops.com" }
+        ],
+        "links": {},
+        "sources": ["https://superops.com"]
+      }
+    ]
+  },
+  {
+    "id": "juspay",
+    "name": "Juspay",
+    "website": "https://juspay.in",
+    "domain": "juspay.in",
+    "oneLiner": "Payment orchestration, UPI infrastructure, and open-source Hyperswitch checkout engine",
+    "description": "Juspay powers high-throughput payments and UPI rails for enterprises in India and maintains the open-source Hyperswitch payment router.",
+    "industry": "Fintech",
+    "subindustry": "Fintech -> Payments Infrastructure",
+    "tags": ["Fintech", "Developer Tools"],
+    "stage": "growth",
+    "city": "Bengaluru",
+    "teamSize": 300,
+    "hiring": true,
+    "batch": null,
+    "sources": ["https://startuptalky.com/vimal-kumar-success-story/", "https://juspay.in"],
+    "founders": [
+      {
+        "id": "juspay--vimal-kumar",
+        "name": "Vimal Kumar",
+        "role": "Co-founder & CEO",
+        "bio": "College of Engineering Guindy alumnus who worked at Amazon before founding Juspay.",
+        "education": [{ "institution": "College of Engineering, Guindy", "source": "https://startuptalky.com/vimal-kumar-success-story/" }],
+        "companies": [
+          { "name": "Amazon", "source": "https://startuptalky.com/vimal-kumar-success-story/" },
+          { "name": "BankBazaar", "source": "https://startuptalky.com/vimal-kumar-success-story/" }
+        ],
+        "links": {},
+        "sources": ["https://startuptalky.com/vimal-kumar-success-story/"]
+      },
+      {
+        "id": "juspay--sheetal-lalwani",
+        "name": "Sheetal Lalwani",
+        "role": "Co-founder & COO",
+        "bio": "Co-founder scaling engineering and operations at Juspay.",
+        "education": [],
+        "companies": [],
+        "links": {},
+        "sources": ["https://juspay.in"]
+      }
+    ]
+  },
+  {
+    "id": "scrut-automation",
+    "name": "Scrut Automation",
+    "website": "https://www.scrut.io",
+    "domain": "scrut.io",
+    "oneLiner": "Governance, risk, and continuous security compliance automation SaaS",
+    "description": "Scrut Automation monitors cloud posture and automates SOC 2, ISO 27001, PCI DSS, and GDPR compliance for growth-stage companies.",
+    "industry": "B2B",
+    "subindustry": "B2B -> Security & GRC",
+    "tags": ["SaaS", "Security", "AI"],
+    "stage": "early",
+    "city": "Bengaluru",
+    "teamSize": 130,
+    "hiring": true,
+    "batch": null,
+    "sources": ["https://www.scrut.io/company/about-us", "https://www.scrut.io"],
+    "founders": [
+      {
+        "id": "scrut-automation--aayush-ghosh-choudhury",
+        "name": "Aayush Ghosh Choudhury",
+        "role": "Co-founder & CEO",
+        "bio": "Co-founder & CEO of Scrut Automation.",
+        "education": [],
+        "companies": [],
+        "links": {},
+        "sources": ["https://www.scrut.io/company/about-us"]
+      },
+      {
+        "id": "scrut-automation--jayesh-gadewar",
+        "name": "Jayesh Gadewar",
+        "role": "Co-founder & CTO",
+        "bio": "Co-founder & CTO of Scrut Automation.",
+        "education": [],
+        "companies": [],
+        "links": {},
+        "sources": ["https://www.scrut.io/company/about-us"]
+      },
+      {
+        "id": "scrut-automation--kush-kaushik",
+        "name": "Kush Kaushik",
+        "role": "Co-founder",
+        "bio": "Co-founder leading security frameworks at Scrut Automation.",
+        "education": [],
+        "companies": [],
+        "links": {},
+        "sources": ["https://www.scrut.io/company/about-us"]
+      }
+    ]
+  }
+]
